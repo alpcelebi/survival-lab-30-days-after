@@ -7,6 +7,8 @@ A cinematic, bilingual (English / Türkçe) narrative survival game for desktop 
 shut down the fictional city of Merrow, a broken radio promises an evacuation. Survive thirty more days, manage five resources,
 earn (or lose) the trust of nine survivors, and discover whether the signal is real. 20–40 minutes per run, autosaved.
 
+**▶ Play: https://alpcelebi.github.io/survival-lab-30-days-after/**
+
 ![Gameplay](docs/screenshots/1440-en-gameplay.png)
 
 ## Features
