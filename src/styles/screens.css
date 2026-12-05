@@ -1,0 +1,76 @@
+/* Secondary screens: achievements, statistics, how to play, credits, ending, share. */
+
+/* Achievements */
+.progress-head { display: grid; gap: var(--s-2); max-width: 30rem; color: var(--c-text-2); }
+.ach-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.ach-card { display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--c-bg-2); border: 1px solid var(--c-line); border-radius: var(--radius-lg); min-width: 0; }
+.ach-card.is-unlocked { border-color: #5a4429; background: linear-gradient(135deg, #2a2216, var(--c-bg-2) 60%); }
+.ach-card__badge { width: 4rem; height: 4rem; flex: none; }
+.ach-card.is-locked .ach-card__badge { opacity: 0.55; filter: grayscale(1); }
+.ach-card__body { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+.ach-card__name { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; }
+.ach-card.is-locked .ach-card__name { color: var(--c-text-2); }
+.ach-card__desc { font-size: var(--fs-sm); color: var(--c-text-2); }
+.ach-card__state { display: inline-flex; align-items: center; gap: var(--s-1); font-family: var(--font-cond); font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-amber); }
+.ach-card.is-locked .ach-card__state { color: var(--c-muted); }
+.ach-card__state svg { width: 0.9rem; height: 0.9rem; }
+
+/* Statistics */
+.stat-tiles { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.stat-tile { display: grid; gap: var(--s-1); padding: var(--s-3) var(--s-4); background: var(--c-bg-2); border: 1px solid var(--c-line); border-radius: var(--radius); min-width: 0; }
+.stat-tile dt { font-family: var(--font-cond); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.stat-tile dd { font-family: var(--font-cond); font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat-tile--accent { border-color: var(--c-copper); background: linear-gradient(180deg, #2c2416, var(--c-bg-2)); }
+.stat-tile--accent dd { color: var(--c-amber); }
+.two-col { display: grid; gap: var(--s-4); }
+@media (min-width: 768px) { .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* How to play / credits */
+.howto-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.howto-card p { color: var(--c-text-2); line-height: 1.6; }
+.disclaimer { max-width: var(--measure); }
+.credits { display: grid; gap: var(--s-4); }
+.credits__logo { width: 5rem; height: 5rem; }
+.credits__lab { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-cond); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-amber); }
+.credits__lab svg { width: 1.1rem; height: 1.1rem; }
+.credits p { line-height: 1.6; color: var(--c-text-2); }
+.licences li { font-size: var(--fs-sm); }
+.credits__version { font-size: var(--fs-xs); }
+
+/* Ending */
+.ending { min-height: 100dvh; background: var(--c-bg); }
+.ending__bar { background: rgba(20, 21, 19, 0.6); }
+.ending__hero { position: relative; height: clamp(14rem, 48vw, 34rem); overflow: hidden; }
+.ending__art { width: 100%; height: 100%; animation: slow-zoom 16s var(--ease) both; }
+.ending__fade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--c-bg) 0%, rgba(20, 21, 19, 0) 60%); }
+.ending--failed .ending__fade { background: linear-gradient(0deg, var(--c-bg) 0%, rgba(40, 12, 10, 0.25) 60%); }
+.ending__main {
+  position: relative; margin: clamp(-7rem, -9vw, -2rem) auto 0; width: 100%; max-width: 72rem;
+  padding: 0 calc(var(--s-4) + var(--safe-right)) calc(var(--s-7) + var(--safe-bottom)) calc(var(--s-4) + var(--safe-left));
+  display: grid; gap: var(--s-5);
+}
+.ending__intro { display: grid; gap: var(--s-3); animation: rise-in 900ms var(--ease) both; }
+.ending__title { font-family: var(--font-serif); font-size: var(--fs-3xl); font-weight: 600; line-height: 1.1; }
+.ending--failed .ending__title { color: var(--c-red-text); }
+.stat-tiles--hero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 420px) { .stat-tiles--hero { grid-template-columns: 1fr 1fr; } .stat-tiles--hero .stat-tile--accent { grid-column: 1 / -1; } }
+.ending__grid { display: grid; gap: var(--s-4); }
+@media (min-width: 900px) { .ending__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.decisions { display: grid; gap: var(--s-3); }
+.decisions li { display: grid; gap: 0.1rem; padding-left: var(--s-3); border-left: 2px solid var(--c-copper); }
+.decisions__day { font-family: var(--font-cond); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.decisions__event { font-weight: 600; }
+.decisions__choice { font-family: var(--font-serif); font-style: italic; color: var(--c-text-2); }
+.score-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.score-table th { text-align: left; font-weight: 400; color: var(--c-text-2); padding: var(--s-2) 0; border-bottom: 1px dashed var(--c-line); }
+.score-table td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; border-bottom: 1px dashed var(--c-line); }
+.score-table .is-sub th, .score-table .is-sub td { border-top: 1px solid var(--c-line-2); }
+.score-table .is-total th, .score-table .is-total td { font-family: var(--font-cond); font-size: var(--fs-lg); font-weight: 800; color: var(--c-amber); border-bottom: 0; padding-top: var(--s-3); }
+.meters-list { display: grid; gap: var(--s-3); margin-bottom: var(--s-4); }
+.ending__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+.ending__actions .btn { flex: 1 1 14rem; max-width: 20rem; }
+
+/* Share */
+.share { display: grid; gap: var(--s-3); }
+.share__canvas { width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: var(--radius); border: 1px solid var(--c-line-2); background: #111; }
+.share__actions .btn { flex: 1 1 12rem; }

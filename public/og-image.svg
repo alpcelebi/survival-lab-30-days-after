@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- SURVIVAL LAB — 30 DAYS AFTER social preview. Original procedural artwork, system fonts only. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090b"/><stop offset="0.6" stop-color="#1a1c1c"/><stop offset="1" stop-color="#4a2e1e"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.8" r="0.6"><stop offset="0" stop-color="#e0a85a" stop-opacity="0.35"/><stop offset="1" stop-color="#e0a85a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M0,520V430h40v-60h50v30h40v-120h70v150h30v-80h60v40h40v-170h20v-30h6v30h44v200h50v-90h70v60h40v-140h80l10,-20l10,20v150h50v-70h60v90h40v-200h30v-40h4v40h40v180h60v-60h80v100h50v-50h70v70H1200V630H0Z" fill="#0f1110"/>
+  <path d="M1010,330L1026,170L1042,330M1016,280h20" stroke="#0f1110" stroke-width="4" fill="none"/>
+  <circle cx="1026" cy="166" r="5" fill="#c4413a"/>
+  <path d="M265,310h6v9h-6ZM540,300h6v9h-6ZM760,350h6v9h-6ZM905,320h6v9h-6ZM470,400h6v9h-6Z" fill="#e0a85a"/>
+  <g transform="translate(540,70) scale(1.9)">
+    <path d="M32,3L57,17.5V46.5L32,61L7,46.5V17.5Z" fill="#1a1c19" stroke="#c98a3c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M22,41H42L45.5,47Q47,51 42,51H22Q17,51 18.5,47Z" fill="#e0a85a"/>
+    <path d="M26,16H38M28.5,16V28L18.5,46Q16.5,51 22,51H42Q47.5,51 45.5,46L35.5,28V16" fill="none" stroke="#d8cfb8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M40,13A8,8 0 0,1 45,20M43,8A14,14 0 0,1 51,20" fill="none" stroke="#e0a85a" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="282" text-anchor="middle" font-family="Bahnschrift,'DIN Alternate','Arial Narrow',system-ui,sans-serif" font-weight="800" font-size="84" letter-spacing="12" fill="#d8cfb8" textLength="720" lengthAdjust="spacingAndGlyphs">SURVIVAL <tspan fill="#e0a85a">LAB</tspan></text>
+  <text x="600" y="326" text-anchor="middle" font-family="Bahnschrift,system-ui,sans-serif" font-weight="600" font-size="24" letter-spacing="10" fill="#a3a69c">30 DAYS AFTER</text>
+  <text x="600" y="560" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="34" fill="#e8e2cc">Every decision has a consequence.</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" letter-spacing="2" fill="#c98a3c">An Agents Lab Experiment by Alperen.codes</text>
+  <rect width="1200" height="630" fill="url(#vig)"/>
+</svg>

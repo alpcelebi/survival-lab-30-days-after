@@ -1,0 +1,43 @@
+import type { LocationDef, LocationId } from '../models/types';
+
+const defs: LocationDef[] = [
+  { id: 'residential', x: 30, y: 58, scene: 'street_residential',
+    name: { en: 'Ashgrove Residences', tr: 'Ashgrove Konutları' }, district: { en: 'Residential district', tr: 'Konut bölgesi' },
+    desc: { en: 'Your block of flats and the quiet streets around it. Familiar, but no longer safe.', tr: 'Senin apartmanın ve çevresindeki sessiz sokaklar. Tanıdık ama artık güvenli değil.' } },
+  { id: 'grocery', x: 42, y: 66, scene: 'grocery_interior',
+    name: { en: 'FreshWay Market', tr: 'FreshWay Market' }, district: { en: 'Market street', tr: 'Çarşı caddesi' },
+    desc: { en: 'A supermarket with shattered doors and aisles stripped in the first week.', tr: 'Kapıları kırılmış, rafları ilk haftada boşaltılmış bir süpermarket.' } },
+  { id: 'pharmacy', x: 22, y: 44, scene: 'pharmacy_interior',
+    name: { en: 'Linden Pharmacy', tr: 'Ihlamur Eczanesi' }, district: { en: 'Old town', tr: 'Eski şehir' },
+    desc: { en: 'A corner pharmacy where someone still keeps the shelves in order.', tr: 'Birinin hâlâ raflarını düzenli tuttuğu bir köşe eczanesi.' } },
+  { id: 'school', x: 52, y: 46, scene: 'school_hall',
+    name: { en: 'Northbridge School', tr: 'Northbridge Okulu' }, district: { en: 'Old town', tr: 'Eski şehir' },
+    desc: { en: 'Classrooms full of abandoned bags. The gym was a shelter once.', tr: 'Terk edilmiş çantalarla dolu sınıflar. Spor salonu bir zamanlar sığınaktı.' } },
+  { id: 'hospital', x: 64, y: 34, scene: 'hospital_reception',
+    name: { en: 'St. Avel Hospital', tr: 'St. Avel Hastanesi' }, district: { en: 'Medical quarter', tr: 'Sağlık bölgesi' },
+    desc: { en: 'The exterior and reception hall of the city hospital, dark and partly flooded.', tr: 'Şehir hastanesinin dış cephesi ve kabul salonu; karanlık ve kısmen sular altında.' } },
+  { id: 'industrial', x: 78, y: 62, scene: 'industrial_yard',
+    name: { en: 'Kiln Street Works', tr: 'Kiln Sokağı Atölyeleri' }, district: { en: 'Industrial district', tr: 'Sanayi bölgesi' },
+    desc: { en: 'Warehouses, workshops and silent cranes along the canal.', tr: 'Kanal boyunca depolar, atölyeler ve sessiz vinçler.' } },
+  { id: 'station', x: 58, y: 74, scene: 'station_platform',
+    name: { en: 'Central Transit Station', tr: 'Merkez Aktarma İstasyonu' }, district: { en: 'City centre', tr: 'Şehir merkezi' },
+    desc: { en: 'The great glass hall of the railway station, where the first broadcast told everyone to gather.', tr: 'İlk yayının herkese toplanmasını söylediği, demiryolu istasyonunun büyük cam salonu.' } },
+  { id: 'rooftop', x: 38, y: 36, scene: 'rooftop_view',
+    name: { en: 'Halden Tower roof', tr: 'Halden Kulesi çatısı' }, district: { en: 'City centre', tr: 'Şehir merkezi' },
+    desc: { en: 'The highest roof you can reach. From here the whole city is a map.', tr: 'Ulaşabildiğin en yüksek çatı. Buradan bütün şehir bir harita gibi.' } },
+  { id: 'camp', x: 18, y: 72, scene: 'camp_gate',
+    name: { en: 'Lantern Camp', tr: 'Fener Kampı' }, district: { en: 'Sports field', tr: 'Spor sahası' },
+    desc: { en: 'Tents and barricades on the old sports field, lit by oil lanterns at night.', tr: 'Eski spor sahasında çadırlar ve barikatlar; geceleri gaz lambalarıyla aydınlanıyor.' } },
+  { id: 'evacZone', x: 88, y: 84, scene: 'harbor_evac',
+    name: { en: 'Harbour evacuation zone', tr: 'Liman tahliye bölgesi' }, district: { en: 'Harbour', tr: 'Liman' },
+    desc: { en: 'Container terminals by the sea, fenced and marked with fresh paint.', tr: 'Deniz kenarında, çitlerle çevrili ve taze boyayla işaretlenmiş konteyner terminalleri.' } },
+  { id: 'radioTower', x: 70, y: 16, scene: 'radio_tower',
+    name: { en: 'Signal Hill transmitter', tr: 'Sinyal Tepesi vericisi' }, district: { en: 'Signal Hill', tr: 'Sinyal Tepesi' },
+    desc: { en: 'The broadcast mast on the hill above the city, humming faintly.', tr: 'Şehrin üstündeki tepede hafifçe uğuldayan yayın direği.' } },
+  { id: 'riverside', x: 84, y: 44, scene: 'flooded_street',
+    name: { en: 'Merrow Riverside', tr: 'Merrow Nehir Kıyısı' }, district: { en: 'Riverside', tr: 'Nehir kıyısı' },
+    desc: { en: 'Embankments and low streets the river has started to reclaim.', tr: 'Nehrin geri almaya başladığı setler ve alçak sokaklar.' } },
+];
+
+export const LOCATIONS: Record<LocationId, LocationDef> = Object.fromEntries(defs.map((d) => [d.id, d])) as Record<LocationId, LocationDef>;
+export const LOCATION_IDS = Object.keys(LOCATIONS) as LocationId[];

@@ -1,0 +1,100 @@
+{
+  "campaigns": 3000,
+  "ms": 46234,
+  "story": {
+    "runs": 1000,
+    "completionRate": 98.4,
+    "avgDaysSurvived": 29.9,
+    "avgDeathDay": 26,
+    "exhaustion": {
+      "food": 12.5,
+      "water": 6.3,
+      "energy": 0
+    },
+    "endings": {
+      "lone": 318,
+      "evacuation": 290,
+      "community": 166,
+      "guardian": 102,
+      "newBeginning": 73,
+      "lostSignal": 35,
+      "gameOver": 16
+    },
+    "byStrategy": {
+      "random": "90.4% complete",
+      "resource": "100% complete",
+      "relationship": "100% complete",
+      "riskAverse": "100% complete",
+      "explore": "100% complete",
+      "goal": "100% complete"
+    },
+    "avgScore": 6047
+  },
+  "survivor": {
+    "runs": 1000,
+    "completionRate": 81.2,
+    "avgDaysSurvived": 28.3,
+    "avgDeathDay": 22.1,
+    "exhaustion": {
+      "food": 51.7,
+      "water": 33,
+      "energy": 0.1
+    },
+    "endings": {
+      "gameOver": 188,
+      "evacuation": 204,
+      "community": 143,
+      "lone": 291,
+      "newBeginning": 51,
+      "guardian": 69,
+      "lostSignal": 54
+    },
+    "byStrategy": {
+      "random": "28.7% complete",
+      "resource": "98.2% complete",
+      "relationship": "85% complete",
+      "riskAverse": "88% complete",
+      "explore": "96.4% complete",
+      "goal": "91% complete"
+    },
+    "avgScore": 7943
+  },
+  "nightmare": {
+    "runs": 1000,
+    "completionRate": 24.8,
+    "avgDaysSurvived": 21.3,
+    "avgDeathDay": 19.5,
+    "exhaustion": {
+      "food": 90.5,
+      "water": 69.4,
+      "energy": 2.2
+    },
+    "endings": {
+      "gameOver": 752,
+      "lostSignal": 30,
+      "lone": 99,
+      "newBeginning": 6,
+      "evacuation": 77,
+      "community": 24,
+      "guardian": 12
+    },
+    "byStrategy": {
+      "random": "3.6% complete",
+      "resource": "55.7% complete",
+      "relationship": "3.6% complete",
+      "riskAverse": "26.3% complete",
+      "explore": "28.3% complete",
+      "goal": "31.3% complete"
+    },
+    "avgScore": 7143
+  },
+  "unreachedEvents": [
+    "fb_quiet_church",
+    "fb_canal_fishing",
+    "fb_quiet_blocks"
+  ],
+  "eventsSeen": "81/84",
+  "runsWithRepeatedUniqueEvents": 0,
+  "invalidInventoryRuns": 0,
+  "avgUniqueEventsPerRun": 26.8
+}

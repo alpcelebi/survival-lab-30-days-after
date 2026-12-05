@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- SURVIVAL LAB emblem: original artwork -->
+  <path d="M32,3L57,17.5V46.5L32,61L7,46.5V17.5Z" fill="#1a1c19" stroke="#c98a3c" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M22,41H42L45.5,47Q47,51 42,51H22Q17,51 18.5,47Z" fill="#e0a85a"/>
+  <path d="M26,16H38M28.5,16V28L18.5,46Q16.5,51 22,51H42Q47.5,51 45.5,46L35.5,28V16" fill="none" stroke="#d8cfb8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40,13A8,8 0 0,1 45,20M43,8A14,14 0 0,1 51,20" fill="none" stroke="#e0a85a" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
