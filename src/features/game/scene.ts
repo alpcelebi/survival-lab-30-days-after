@@ -5,6 +5,9 @@ import type { GameState, ShelterId } from '../../game/models/types';
 export const SHELTER_SCENE: Record<ShelterId, string> = {
   none: 'cold_night', apartment: 'apartment_window', school: 'school_classroom', camp: 'camp_interior',
   station: 'station_platform', rooftop: 'rooftop_view', workshop: 'workshop_interior',
+  fuselage: 'island_fuselage', palmHut: 'island_campfire', cave: 'island_cave',
+  bus: 'snow_road', snowCave: 'snow_cave', lodge: 'snow_lodge', ranger: 'snow_cabin',
+  habitat: 'mars_hab', lavaShelter: 'mars_lavatube', rover: 'mars_surface',
 };
 
 /** Which illustration fits the current moment of the day. */

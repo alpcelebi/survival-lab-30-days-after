@@ -1,6 +1,6 @@
-import type { EndingId, Loc } from '../models/types';
+import type { Loc } from '../models/types';
 // Written by Narrative Director (Agent 01-B).
-export const ENDING_TEXTS: Record<EndingId, { title: Loc; text: Loc }> = {
+export const ENDING_TEXTS: Record<'evacuation' | 'community' | 'lone' | 'guardian' | 'lostSignal' | 'newBeginning', { title: Loc; text: Loc }> = {
   evacuation: {
     title: { en: 'The Evacuation', tr: 'Tahliye' },
     text: {

@@ -5,15 +5,16 @@ import { useT } from '../../locales/i18n';
 import { Logo, MenuBackground } from '../../assets/art';
 import { LangToggle } from '../../components/LangToggle';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { SCENARIOS } from '../../game/scenarios/scenarios';
 
 export function MainMenu() {
   const { go, hasSave, state, continueGame, saveRecovered, storageOk } = useGame();
-  const { t } = useT();
+  const { t, L } = useT();
   const [confirmNew, setConfirmNew] = useState(false);
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => { first.current?.focus({ preventScroll: true }); }, []);
 
-  const startNew = () => (hasSave ? setConfirmNew(true) : go('intro'));
+  const startNew = () => (hasSave ? setConfirmNew(true) : go('scenario'));
 
   return (
     <div className="menu">
@@ -51,7 +52,7 @@ export function MainMenu() {
                 <Play aria-hidden="true" />
                 <span className="menu__btn-text">
                   {t('menu.continue')}
-                  <small>{t('menu.continueDay', { n: state.day, difficulty: t(`difficulty.${state.difficulty}`) })}</small>
+                  <small>{t('menu.scenarioLine', { scenario: L(SCENARIOS[state.scenario ?? 'city'].name), n: state.day, difficulty: t(`difficulty.${state.difficulty}`) })}</small>
                 </span>
               </button>
               <button type="button" className="menu__btn" onClick={startNew}><Plus aria-hidden="true" />{t('menu.newGame')}</button>
@@ -85,7 +86,7 @@ export function MainMenu() {
         confirmLabel={t('menu.overwriteConfirm')}
         danger
         onCancel={() => setConfirmNew(false)}
-        onConfirm={() => { setConfirmNew(false); go('intro'); }}
+        onConfirm={() => { setConfirmNew(false); go('scenario'); }}
       />
     </div>
   );

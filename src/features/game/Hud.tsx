@@ -1,8 +1,9 @@
 import { House, MapPin, Moon, Save, Sun } from 'lucide-react';
 import { useGame } from '../../hooks/useGame';
 import { useT } from '../../locales/i18n';
-import { TOTAL_DAYS, chapterOf } from '../../game/balance/config';
-import { CHAPTER_TITLES } from '../../game/engine/game';
+import { chapterOf } from '../../game/balance/config';
+import { chapterTitlesOf } from '../../game/engine/game';
+import { totalDaysOf } from '../../game/scenarios/scenarios';
 import { LOCATIONS } from '../../game/world/locations';
 import { STAT_KEYS } from '../../game/models/types';
 import { StatMeter } from '../../components/StatMeter';
@@ -15,15 +16,16 @@ export function Hud({ onMenu }: { onMenu: () => void }) {
   const { t, L } = useT();
   const saved = usePulse(lastSavedAt);
   if (!state) return null;
-  const chapter = chapterOf(state.day);
+  const total = totalDaysOf(state);
+  const chapter = chapterOf(state.day, total);
   const night = state.phase === 'night';
   const WIcon = WEATHER_ICON[state.weather];
-  const chapterTitle = L(CHAPTER_TITLES[chapter - 1]).replace(/^.*?—\s*/, '');
+  const chapterTitle = L(chapterTitlesOf(state)[chapter - 1]).replace(/^.*?—\s*/, '');
   return (
     <header className="hud">
       <div className="hud__row">
         <div className="hud__day">
-          <span className="hud__day-num">{t('common.dayOf', { n: state.day, total: TOTAL_DAYS })}</span>
+          <span className="hud__day-num">{t('common.dayOf', { n: state.day, total })}</span>
           <span className="hud__chapter"><span className="hud__chapter-n">{t('hud.chapter', { n: chapter })}</span><span className="hud__chapter-t"> · {chapterTitle}</span></span>
         </div>
         <div className="hud__loc" title={t('hud.location')}>

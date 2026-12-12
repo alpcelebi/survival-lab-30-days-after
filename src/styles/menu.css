@@ -113,3 +113,34 @@
 .diff-card__mult { font-family: var(--font-cond); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
 .intro__actions { display: flex; justify-content: center; }
 .intro__actions .btn { width: 100%; max-width: 24rem; }
+
+/* Scenario selection */
+.scenario-grid { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
+@media (min-width: 768px) { .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.scenario-card {
+  display: grid; grid-template-rows: auto 1fr; text-align: left; overflow: hidden; padding: 0;
+  background: var(--c-bg-2); border: 1px solid var(--c-line-2); border-radius: var(--radius-lg);
+  transition: border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.scenario-card:hover, .scenario-card:focus-visible { border-color: var(--c-copper); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.scenario-card__art { display: block; aspect-ratio: 16 / 7; overflow: hidden; border-bottom: 1px solid var(--c-line-2); }
+.scenario-card__art svg { width: 100%; height: 100%; display: block; }
+.scenario-card__body { display: grid; gap: var(--s-2); padding: var(--s-4); align-content: start; }
+.scenario-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; }
+.scenario-card__name { font-family: var(--font-cond); font-size: var(--fs-xl, 1.4rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.scenario-card__desc { color: var(--c-text-2); line-height: 1.5; }
+.scenario-card__meta { display: flex; gap: var(--s-3); flex-wrap: wrap; font-family: var(--font-cond); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.scenario-card__threats { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); color: var(--c-red-text); }
+.scenario-card__threats svg { width: 1rem; height: 1rem; flex: none; }
+.scenario-card__cta { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: var(--s-2); font-weight: 700; color: var(--c-copper); }
+.scenario-card__cta svg { width: 1rem; height: 1rem; }
+.scenario-card--mars .scenario-card__name { color: #e7926a; }
+.scenario-card--blizzard .scenario-card__name { color: #cfe3ee; }
+.scenario-card--island .scenario-card__name { color: #9fd3c2; }
+.intro__scenario-art { position: absolute; inset: 0; }
+.intro__scenario-art svg { width: 100%; height: 100%; display: block; }
+.threat-card { border: 1px solid var(--c-red-text); background: linear-gradient(180deg, rgba(196, 65, 58, 0.18), transparent); border-radius: var(--radius-lg); padding: var(--s-4); display: grid; gap: var(--s-2); }
+.threat-card.is-repelled { border-color: var(--c-olive-2); background: linear-gradient(180deg, rgba(107, 115, 88, 0.22), transparent); }
+.threat-card__title { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-cond); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--c-red-text); }
+.threat-card.is-repelled .threat-card__title { color: var(--c-olive-2); }
+.threat-card__title svg { width: 1.1rem; height: 1.1rem; }

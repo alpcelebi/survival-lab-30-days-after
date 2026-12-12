@@ -135,7 +135,7 @@ test('ending screen: PNG download, copy fallbacks, statistics update', async ({ 
   expect(clip).toMatch(/Merrow/);
   await page.getByRole('button', { name: 'Main menu' }).first().click();
   await page.getByRole('button', { name: 'Statistics', exact: true }).click();
-  await expect(page.getByText(/1 \/ 6|1\/6/).first()).toBeVisible();
+  await expect(page.getByText(/1 \/ 15|1\/15/).first()).toBeVisible();
 });
 
 test('settings: reduced motion class, audio prefs persist, reset requires confirmation', async ({ page }) => {
@@ -169,4 +169,27 @@ test('no horizontal overflow on menu and gameplay at all widths (EN/TR)', async 
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `game ${lang} ${w}`).toBe(true);
     }
   }
+});
+
+test('scenario select: every scenario starts, Mars shows oxygen, and two days play through @mobile', async ({ page, errors }) => {
+  await seed(page, null);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New Game' }).click();
+  await expect(page.locator('[data-scenario]')).toHaveCount(4);
+  await page.locator('[data-scenario="mars"]').click();
+  await page.getByRole('button', { name: /Back|Main menu|Change scenario/ }).first().click();
+  await expect(page.locator('[data-scenario]')).toHaveCount(4);
+  await startNewGame(page, 'Story', 'mars');
+  await expect(page.locator('.meter__label', { hasText: 'Oxygen' }).first()).toBeAttached();
+  for (let i = 0; i < 2; i++) await playDayUI(page);
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem('survivallab.save')!));
+  expect(save.scenario).toBe('mars');
+  expect(save.day).toBe(3);
+  for (const sc of ['island', 'blizzard'] as const) {
+    await page.evaluate(() => localStorage.removeItem('survivallab.save'));
+    await startNewGame(page, 'Survivor', sc);
+    await playDayUI(page);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('survivallab.save')!).scenario)).toBe(sc);
+  }
+  expect(errors).toEqual([]);
 });

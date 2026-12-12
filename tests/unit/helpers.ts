@@ -1,7 +1,7 @@
 /** Shared test helpers (not a test file: excluded by the *.test.ts include pattern). */
 import * as G from '../../src/game/engine/game';
 import { EVENT_MAP } from '../../src/game/events';
-import type { Choice, Difficulty, GameState } from '../../src/game/models/types';
+import type { Choice, Difficulty, GameState, ScenarioId } from '../../src/game/models/types';
 
 export const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
@@ -12,8 +12,8 @@ export function availableChoices(s: GameState): Choice[] {
 }
 
 /** Returns a state positioned on the morning of `day` (stats refilled, nothing else touched). */
-export function morningOf(day: number, difficulty: Difficulty = 'story', seed = 42): GameState {
-  const s = G.newGame(difficulty, seed);
+export function morningOf(day: number, difficulty: Difficulty = 'story', seed = 42, scenario: ScenarioId = 'city'): GameState {
+  const s = G.newGame(difficulty, seed, scenario);
   s.day = day;
   return s;
 }

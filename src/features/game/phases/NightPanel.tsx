@@ -1,4 +1,4 @@
-import { ArrowRight, Moon, NotebookPen, Trophy } from 'lucide-react';
+import { ArrowRight, Moon, NotebookPen, ShieldCheck, Skull, Trophy } from 'lucide-react';
 import { useGame } from '../../../hooks/useGame';
 import { useT } from '../../../locales/i18n';
 import { ACHIEVEMENTS } from '../../../game/achievements/achievements';
@@ -22,6 +22,13 @@ export function NightPanel() {
       <p className="kicker"><Moon aria-hidden="true" />{t('phase.night')}</p>
       <h2 id="night-h" className="phase__title" tabIndex={-1} data-phase-heading>{t('night.title', { n: n.day })}</h2>
       <p className="phase__lead">{t('night.lead')}</p>
+
+      {n.threat && (
+        <div className={`threat-card${n.threat.repelled ? ' is-repelled' : ''}`} role="status">
+          <h3 className="threat-card__title">{n.threat.repelled ? <ShieldCheck aria-hidden="true" /> : <Skull aria-hidden="true" />}{t(n.threat.repelled ? 'night.threatRepelled' : 'night.threat')}</h3>
+          <p>{L(n.threat.text)}</p>
+        </div>
+      )}
 
       <div className="outcome__grid">
         <div className="result-block">
@@ -49,10 +56,10 @@ export function NightPanel() {
         </div>
       </div>
 
-      {n.notes.length > 0 && (
+      {n.notes.filter((x) => x !== n.threat?.text && x.en !== n.threat?.text.en).length > 0 && (
         <div className="result-block">
           <h3 className="label"><NotebookPen aria-hidden="true" />{t('night.notes')}</h3>
-          <ul className="plain-list notes-list">{n.notes.map((x, i) => <li key={i}>{L(x)}</li>)}</ul>
+          <ul className="plain-list notes-list">{n.notes.filter((x) => x.en !== n.threat?.text.en).map((x, i) => <li key={i}>{L(x)}</li>)}</ul>
         </div>
       )}
       {n.achievements.length > 0 && (

@@ -19,3 +19,4 @@ export { Logo, Emblem } from './logo';
 export { CityMapArt } from './map';
 /** Overlay weather effects (rain, fog, snow/cold, storm glow). Respects reducedMotion. */
 export { WeatherFx } from './weatherfx';
+export { ScenarioMapArt } from './scenarioMap';

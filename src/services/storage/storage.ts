@@ -1,4 +1,6 @@
 import { SAVE_VERSION } from '../../game/balance/config';
+import { SCENARIOS } from '../../game/scenarios/scenarios';
+import { SCENARIO_IDS } from '../../game/models/types';
 import { emptyProfile } from '../../game/achievements/achievements';
 import { sanitizeInventory } from '../../game/engine/inventory';
 import { EVENT_MAP } from '../../game/events';
@@ -62,6 +64,10 @@ export function migrate(raw: Record<string, unknown>): Record<string, unknown> {
     s.eventDayLog = s.eventDayLog ?? {};
     s.version = 2;
   }
+  if (s.version === 2) {
+    s.scenario = s.scenario ?? 'city';
+    s.version = 3;
+  }
   return s;
 }
 
@@ -70,14 +76,18 @@ export function validateSave(input: unknown): GameState | null {
   if (!isObj(input)) return null;
   const s = migrate(input) as unknown as GameState;
   if (s.version !== SAVE_VERSION) return null;
-  if (!isNum(s.day) || s.day < 1 || s.day > 30) return null;
+  if (!SCENARIO_IDS.includes(s.scenario)) return null;
+  if (!isNum(s.day) || s.day < 1 || s.day > SCENARIOS[s.scenario].days) return null;
   if (!['story', 'survivor', 'nightmare'].includes(s.difficulty)) return null;
   if (!['morning', 'event', 'outcome', 'camp', 'night', 'ended'].includes(s.phase)) return null;
   if (!isObj(s.stats) || !['health', 'food', 'water', 'energy', 'morale'].every((k) => isNum((s.stats as never)[k]))) return null;
   if (!isNum(s.seed) || !isNum(s.rngState)) return null;
   if (s.currentEventId !== null && !EVENT_MAP[s.currentEventId]) return null;
   if ((s.phase === 'event' || s.phase === 'outcome') && !s.currentEventId) return null;
-  if (!isObj(s.characters) || !CHARACTER_IDS.every((c) => isObj((s.characters as never)[c]))) return null;
+  if (!isObj(s.characters)) return null;
+  // Characters added in later versions start unknown.
+  for (const c of CHARACTER_IDS) if (!(s.characters as never)[c]) (s.characters as Record<string, unknown>)[c] = { rel: 0, trust: 20, state: 'unknown', lastSeenDay: null, known: [] };
+  if (!CHARACTER_IDS.every((c) => isObj((s.characters as never)[c]))) return null;
   if (!LOCATIONS[s.location]) return null;
   for (const k of ['flags', 'completedEvents', 'pending', 'journal', 'discovered', 'visited', 'helped', 'decisions', 'learned', 'runAchievements'] as const) {
     if (!Array.isArray(s[k])) return null;

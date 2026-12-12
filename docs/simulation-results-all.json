@@ -1,0 +1,367 @@
+{
+  "city": {
+    "campaigns": 900,
+    "ms": 16579,
+    "story": {
+      "runs": 300,
+      "completionRate": 97.7,
+      "avgDaysSurvived": 29.9,
+      "avgDeathDay": 25,
+      "exhaustion": {
+        "food": 15.3,
+        "water": 9.3,
+        "energy": 0
+      },
+      "endings": {
+        "evacuation": 73,
+        "community": 44,
+        "guardian": 28,
+        "newBeginning": 15,
+        "lone": 117,
+        "lostSignal": 16,
+        "gameOver": 7
+      },
+      "byStrategy": {
+        "random": "86% complete",
+        "resource": "100% complete",
+        "relationship": "100% complete",
+        "riskAverse": "100% complete",
+        "explore": "100% complete",
+        "goal": "100% complete"
+      },
+      "avgScore": 5908
+    },
+    "survivor": {
+      "runs": 300,
+      "completionRate": 73,
+      "avgDaysSurvived": 27.6,
+      "avgDeathDay": 22.1,
+      "exhaustion": {
+        "food": 65.3,
+        "water": 39,
+        "energy": 0.3
+      },
+      "endings": {
+        "gameOver": 81,
+        "community": 38,
+        "evacuation": 50,
+        "lone": 86,
+        "guardian": 16,
+        "lostSignal": 15,
+        "newBeginning": 14
+      },
+      "byStrategy": {
+        "random": "16% complete",
+        "resource": "96% complete",
+        "relationship": "58% complete",
+        "riskAverse": "86% complete",
+        "explore": "92% complete",
+        "goal": "90% complete"
+      },
+      "avgScore": 7459
+    },
+    "nightmare": {
+      "runs": 300,
+      "completionRate": 10.3,
+      "avgDaysSurvived": 19.2,
+      "avgDeathDay": 18.9,
+      "exhaustion": {
+        "food": 90.3,
+        "water": 78,
+        "energy": 4.7
+      },
+      "endings": {
+        "gameOver": 269,
+        "lone": 11,
+        "lostSignal": 6,
+        "evacuation": 8,
+        "community": 6
+      },
+      "byStrategy": {
+        "random": "2% complete",
+        "resource": "32% complete",
+        "relationship": "0% complete",
+        "riskAverse": "12% complete",
+        "explore": "6% complete",
+        "goal": "10% complete"
+      },
+      "avgScore": 6022
+    },
+    "unreachedEvents": [
+      "fb_quiet_church",
+      "fb_canal_fishing",
+      "fb_quiet_blocks"
+    ],
+    "eventsSeen": "90/93",
+    "runsWithRepeatedUniqueEvents": 0,
+    "invalidInventoryRuns": 0,
+    "avgUniqueEventsPerRun": 25.9
+  },
+  "island": {
+    "campaigns": 900,
+    "ms": 7447,
+    "story": {
+      "runs": 300,
+      "completionRate": 100,
+      "avgDaysSurvived": 20,
+      "avgDeathDay": null,
+      "exhaustion": {
+        "food": 2,
+        "water": 1,
+        "energy": 0
+      },
+      "endings": {
+        "islandCastaway": 283,
+        "islandRescue": 14,
+        "islandRaft": 3
+      },
+      "byStrategy": {
+        "random": "100% complete",
+        "resource": "100% complete",
+        "relationship": "100% complete",
+        "riskAverse": "100% complete",
+        "explore": "100% complete",
+        "goal": "100% complete"
+      },
+      "avgScore": 5176
+    },
+    "survivor": {
+      "runs": 300,
+      "completionRate": 84.3,
+      "avgDaysSurvived": 19.2,
+      "avgDeathDay": 15.8,
+      "exhaustion": {
+        "food": 14.3,
+        "water": 38.3,
+        "energy": 0.3
+      },
+      "endings": {
+        "gameOver": 47,
+        "islandCastaway": 241,
+        "islandRescue": 11,
+        "islandRaft": 1
+      },
+      "byStrategy": {
+        "random": "72% complete",
+        "resource": "98% complete",
+        "relationship": "82% complete",
+        "riskAverse": "90% complete",
+        "explore": "78% complete",
+        "goal": "86% complete"
+      },
+      "avgScore": 6891
+    },
+    "nightmare": {
+      "runs": 300,
+      "completionRate": 12,
+      "avgDaysSurvived": 12.7,
+      "avgDeathDay": 12.7,
+      "exhaustion": {
+        "food": 53.3,
+        "water": 73.3,
+        "energy": 7
+      },
+      "endings": {
+        "gameOver": 264,
+        "islandCastaway": 35,
+        "islandRescue": 1
+      },
+      "byStrategy": {
+        "random": "6% complete",
+        "resource": "42% complete",
+        "relationship": "6% complete",
+        "riskAverse": "8% complete",
+        "explore": "4% complete",
+        "goal": "6% complete"
+      },
+      "avgScore": 5394
+    },
+    "unreachedEvents": [
+      "isl_fb_shore",
+      "isl_fb_spring",
+      "isl_fb_fish",
+      "isl_fb_night"
+    ],
+    "eventsSeen": "38/42",
+    "runsWithRepeatedUniqueEvents": 0,
+    "invalidInventoryRuns": 0,
+    "avgUniqueEventsPerRun": 17.7
+  },
+  "blizzard": {
+    "campaigns": 900,
+    "ms": 6765,
+    "story": {
+      "runs": 300,
+      "completionRate": 99.7,
+      "avgDaysSurvived": 20,
+      "avgDeathDay": 19,
+      "exhaustion": {
+        "food": 1,
+        "water": 3.3,
+        "energy": 0
+      },
+      "endings": {
+        "blizzardThaw": 200,
+        "blizzardAirlift": 70,
+        "blizzardSafeZone": 29,
+        "gameOver": 1
+      },
+      "byStrategy": {
+        "random": "98% complete",
+        "resource": "100% complete",
+        "relationship": "100% complete",
+        "riskAverse": "100% complete",
+        "explore": "100% complete",
+        "goal": "100% complete"
+      },
+      "avgScore": 5369
+    },
+    "survivor": {
+      "runs": 300,
+      "completionRate": 72.7,
+      "avgDaysSurvived": 18.5,
+      "avgDeathDay": 15.6,
+      "exhaustion": {
+        "food": 19.3,
+        "water": 30.7,
+        "energy": 4.3
+      },
+      "endings": {
+        "gameOver": 82,
+        "blizzardThaw": 149,
+        "blizzardAirlift": 49,
+        "blizzardSafeZone": 20
+      },
+      "byStrategy": {
+        "random": "56% complete",
+        "resource": "90% complete",
+        "relationship": "100% complete",
+        "riskAverse": "28% complete",
+        "explore": "76% complete",
+        "goal": "86% complete"
+      },
+      "avgScore": 6709
+    },
+    "nightmare": {
+      "runs": 300,
+      "completionRate": 9.7,
+      "avgDaysSurvived": 10.9,
+      "avgDeathDay": 10.9,
+      "exhaustion": {
+        "food": 24,
+        "water": 68,
+        "energy": 9.3
+      },
+      "endings": {
+        "gameOver": 271,
+        "blizzardThaw": 27,
+        "blizzardAirlift": 2
+      },
+      "byStrategy": {
+        "random": "16% complete",
+        "resource": "12% complete",
+        "relationship": "24% complete",
+        "riskAverse": "0% complete",
+        "explore": "6% complete",
+        "goal": "0% complete"
+      },
+      "avgScore": 4641
+    },
+    "unreachedEvents": [
+      "bz_fb_wood",
+      "bz_fb_melt",
+      "bz_fb_watch"
+    ],
+    "eventsSeen": "31/34",
+    "runsWithRepeatedUniqueEvents": 0,
+    "invalidInventoryRuns": 0,
+    "avgUniqueEventsPerRun": 16.9
+  },
+  "mars": {
+    "campaigns": 900,
+    "ms": 6572,
+    "story": {
+      "runs": 300,
+      "completionRate": 100,
+      "avgDaysSurvived": 20,
+      "avgDeathDay": null,
+      "exhaustion": {
+        "food": 1.3,
+        "water": 5,
+        "energy": 0
+      },
+      "endings": {
+        "marsLastLog": 257,
+        "marsRescue": 26,
+        "marsAscent": 17
+      },
+      "byStrategy": {
+        "random": "100% complete",
+        "resource": "100% complete",
+        "relationship": "100% complete",
+        "riskAverse": "100% complete",
+        "explore": "100% complete",
+        "goal": "100% complete"
+      },
+      "avgScore": 5221
+    },
+    "survivor": {
+      "runs": 300,
+      "completionRate": 81,
+      "avgDaysSurvived": 19.1,
+      "avgDeathDay": 16.1,
+      "exhaustion": {
+        "food": 18,
+        "water": 47,
+        "energy": 0
+      },
+      "endings": {
+        "marsLastLog": 208,
+        "gameOver": 57,
+        "marsRescue": 26,
+        "marsAscent": 9
+      },
+      "byStrategy": {
+        "random": "76% complete",
+        "resource": "74% complete",
+        "relationship": "76% complete",
+        "riskAverse": "96% complete",
+        "explore": "66% complete",
+        "goal": "98% complete"
+      },
+      "avgScore": 6800
+    },
+    "nightmare": {
+      "runs": 300,
+      "completionRate": 9.3,
+      "avgDaysSurvived": 12.4,
+      "avgDeathDay": 12.7,
+      "exhaustion": {
+        "food": 67.3,
+        "water": 81.3,
+        "energy": 2.3
+      },
+      "endings": {
+        "gameOver": 272,
+        "marsLastLog": 27,
+        "marsAscent": 1
+      },
+      "byStrategy": {
+        "random": "0% complete",
+        "resource": "22% complete",
+        "relationship": "8% complete",
+        "riskAverse": "8% complete",
+        "explore": "12% complete",
+        "goal": "6% complete"
+      },
+      "avgScore": 4877
+    },
+    "unreachedEvents": [
+      "mars_fb_greenhouse"
+    ],
+    "eventsSeen": "33/34",
+    "runsWithRepeatedUniqueEvents": 0,
+    "invalidInventoryRuns": 0,
+    "avgUniqueEventsPerRun": 17.5
+  }
+}

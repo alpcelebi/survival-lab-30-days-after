@@ -3,13 +3,13 @@ import { useT } from '../../locales/i18n';
 import { ITEMS } from '../../game/items/items';
 import { STAT_KEYS, type ItemId, type Stats } from '../../game/models/types';
 import { ItemIcon } from '../../assets/art';
-import { STAT_ICON } from '../../components/icons';
+import { statIcon } from '../../components/icons';
 
 const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
 
 /** List of stat changes with +/− and icons. `invert` shows positive numbers as losses (consumption). */
 export function StatDeltaList({ delta, invert }: { delta: Partial<Stats>; invert?: boolean }) {
-  const { t } = useT();
+  const { t, scenario } = useT();
   const rows = STAT_KEYS.filter((k) => (delta[k] ?? 0) !== 0);
   if (!rows.length) return null;
   return (
@@ -17,7 +17,7 @@ export function StatDeltaList({ delta, invert }: { delta: Partial<Stats>; invert
       {rows.map((k) => {
         const raw = Math.round(delta[k] ?? 0);
         const v = invert ? -raw : raw;
-        const Icon = STAT_ICON[k];
+        const Icon = statIcon(k, scenario);
         return (
           <li key={k} className={`delta ${v > 0 ? 'delta--up' : 'delta--down'}`}>
             <Icon aria-hidden="true" className="delta__icon" />

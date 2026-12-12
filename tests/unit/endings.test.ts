@@ -5,7 +5,7 @@ import { scoreBreakdown } from '../../src/game/engine/score';
 import { SCORE, DIFFICULTY } from '../../src/game/balance/config';
 import { simulate } from '../../src/game/sim/simulate';
 import { evaluateAchievements, emptyProfile } from '../../src/game/achievements/achievements';
-import type { Difficulty, EndingId, GameState } from '../../src/game/models/types';
+import type { Difficulty, EndingId, GameState, ScenarioId } from '../../src/game/models/types';
 
 const base = () => { const s = G.newGame('survivor', 1); s.day = 30; return s; };
 const withFlags = (flags: string[], mut?: (s: GameState) => void) => { const s = base(); s.flags.push(...flags); mut?.(s); return s; };
@@ -34,20 +34,23 @@ describe('ending resolution (priority rules)', () => {
 });
 
 /** Fixed, reproducible gameplay paths through the real engine and content (found with scripts/find-ending-paths.ts). */
-const PATHS: [EndingId, Difficulty, number][] = [
+const PATHS: [EndingId, Difficulty, number, ScenarioId?][] = [
   ['evacuation', 'survivor', 1], ['community', 'survivor', 1], ['lone', 'survivor', 1],
   ['guardian', 'survivor', 1], ['lostSignal', 'survivor', 1], ['newBeginning', 'survivor', 1],
-  ['newBeginning', 'nightmare', 5], ['guardian', 'nightmare', 5], ['evacuation', 'story', 1],
+  ['newBeginning', 'nightmare', 64], ['guardian', 'nightmare', 64], ['evacuation', 'story', 1],
+  ['islandRescue', 'survivor', 2, 'island'], ['islandRaft', 'survivor', 2, 'island'], ['islandCastaway', 'survivor', 1, 'island'],
+  ['blizzardSafeZone', 'survivor', 1, 'blizzard'], ['blizzardAirlift', 'survivor', 5, 'blizzard'], ['blizzardThaw', 'survivor', 2, 'blizzard'],
+  ['marsAscent', 'survivor', 1, 'mars'], ['marsRescue', 'survivor', 1, 'mars'], ['marsLastLog', 'survivor', 1, 'mars'],
 ];
 describe('deterministic ending paths', () => {
-  for (const [ending, diff, seed] of PATHS) {
+  for (const [ending, diff, seed, scenario = 'city'] of PATHS) {
     it(`${ending} on ${diff} (seed ${seed})`, () => {
-      const r = simulate(seed, diff, 'goal', ending);
+      const r = simulate(seed, diff, 'goal', ending, scenario);
       expect(r.died).toBe(false);
       expect(r.ending).toBe(ending);
-      expect(r.choices).toHaveLength(30);
+      expect(r.choices).toHaveLength(scenario === 'city' ? 30 : 20);
       // Reproducible: identical second run.
-      expect(simulate(seed, diff, 'goal', ending).choices).toEqual(r.choices);
+      expect(simulate(seed, diff, 'goal', ending, scenario).choices).toEqual(r.choices);
     });
   }
 });

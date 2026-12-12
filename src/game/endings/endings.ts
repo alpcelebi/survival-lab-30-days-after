@@ -1,5 +1,6 @@
 import type { EndingDef, EndingId } from '../models/types';
 import { ENDING_TEXTS } from './endingTexts';
+import { SCENARIO_ENDINGS } from './scenarioEndings';
 
 /**
  * Explicit, testable ending conditions. Evaluated in ascending priority; first match wins.
@@ -27,6 +28,8 @@ const rules: Omit<EndingDef, 'title' | 'text'>[] = [
     summary: { en: 'Stay behind alone on Day 30, or reach the end without meeting any other ending’s conditions.', tr: '30. günde tek başına kal ya da başka bir sonun koşullarını sağlamadan sona ulaş.' } },
 ];
 
-export const ENDINGS: EndingDef[] = rules.map((r) => ({ ...r, ...ENDING_TEXTS[r.id] })).sort((a, b) => a.priority - b.priority);
+/** Original city endings (scenario 'city'). */
+export const CITY_ENDINGS: EndingDef[] = rules.map((r) => ({ ...r, ...ENDING_TEXTS[r.id as keyof typeof ENDING_TEXTS] })).sort((a, b) => a.priority - b.priority);
+export const ENDINGS: EndingDef[] = [...CITY_ENDINGS, ...SCENARIO_ENDINGS].sort((a, b) => a.priority - b.priority);
 export const ENDING_MAP = Object.fromEntries(ENDINGS.map((e) => [e.id, e])) as Record<EndingId, EndingDef>;
 export const ENDING_IDS = ENDINGS.map((e) => e.id);

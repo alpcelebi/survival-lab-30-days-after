@@ -1,100 +1,100 @@
 {
-  "campaigns": 3000,
-  "ms": 46234,
+  "campaigns": 1800,
+  "ms": 32258,
   "story": {
-    "runs": 1000,
-    "completionRate": 98.4,
+    "runs": 600,
+    "completionRate": 97.7,
     "avgDaysSurvived": 29.9,
-    "avgDeathDay": 26,
+    "avgDeathDay": 24.8,
     "exhaustion": {
-      "food": 12.5,
-      "water": 6.3,
+      "food": 16,
+      "water": 8.7,
       "energy": 0
     },
     "endings": {
-      "lone": 318,
-      "evacuation": 290,
-      "community": 166,
-      "guardian": 102,
-      "newBeginning": 73,
-      "lostSignal": 35,
-      "gameOver": 16
+      "evacuation": 147,
+      "community": 91,
+      "guardian": 58,
+      "newBeginning": 38,
+      "lone": 220,
+      "lostSignal": 32,
+      "gameOver": 14
     },
     "byStrategy": {
-      "random": "90.4% complete",
+      "random": "86% complete",
       "resource": "100% complete",
       "relationship": "100% complete",
       "riskAverse": "100% complete",
       "explore": "100% complete",
       "goal": "100% complete"
     },
-    "avgScore": 6047
+    "avgScore": 5933
   },
   "survivor": {
-    "runs": 1000,
-    "completionRate": 81.2,
-    "avgDaysSurvived": 28.3,
-    "avgDeathDay": 22.1,
+    "runs": 600,
+    "completionRate": 73,
+    "avgDaysSurvived": 27.6,
+    "avgDeathDay": 22.2,
     "exhaustion": {
-      "food": 51.7,
-      "water": 33,
-      "energy": 0.1
+      "food": 65.3,
+      "water": 40.3,
+      "energy": 0.3
     },
     "endings": {
-      "gameOver": 188,
-      "evacuation": 204,
-      "community": 143,
-      "lone": 291,
-      "newBeginning": 51,
-      "guardian": 69,
-      "lostSignal": 54
+      "gameOver": 162,
+      "community": 71,
+      "evacuation": 106,
+      "lone": 167,
+      "guardian": 35,
+      "lostSignal": 33,
+      "newBeginning": 26
     },
     "byStrategy": {
-      "random": "28.7% complete",
-      "resource": "98.2% complete",
-      "relationship": "85% complete",
-      "riskAverse": "88% complete",
-      "explore": "96.4% complete",
-      "goal": "91% complete"
+      "random": "17% complete",
+      "resource": "97% complete",
+      "relationship": "60% complete",
+      "riskAverse": "83% complete",
+      "explore": "95% complete",
+      "goal": "86% complete"
     },
-    "avgScore": 7943
+    "avgScore": 7451
   },
   "nightmare": {
-    "runs": 1000,
-    "completionRate": 24.8,
-    "avgDaysSurvived": 21.3,
-    "avgDeathDay": 19.5,
+    "runs": 600,
+    "completionRate": 9.8,
+    "avgDaysSurvived": 19,
+    "avgDeathDay": 18.8,
     "exhaustion": {
-      "food": 90.5,
-      "water": 69.4,
-      "energy": 2.2
+      "food": 91.5,
+      "water": 76.7,
+      "energy": 4.7
     },
     "endings": {
-      "gameOver": 752,
-      "lostSignal": 30,
-      "lone": 99,
-      "newBeginning": 6,
-      "evacuation": 77,
-      "community": 24,
-      "guardian": 12
+      "gameOver": 541,
+      "lone": 23,
+      "lostSignal": 8,
+      "evacuation": 15,
+      "community": 11,
+      "guardian": 1,
+      "newBeginning": 1
     },
     "byStrategy": {
-      "random": "3.6% complete",
-      "resource": "55.7% complete",
-      "relationship": "3.6% complete",
-      "riskAverse": "26.3% complete",
-      "explore": "28.3% complete",
-      "goal": "31.3% complete"
+      "random": "1% complete",
+      "resource": "31% complete",
+      "relationship": "1% complete",
+      "riskAverse": "8% complete",
+      "explore": "6% complete",
+      "goal": "12% complete"
     },
-    "avgScore": 7143
+    "avgScore": 5956
   },
   "unreachedEvents": [
     "fb_quiet_church",
     "fb_canal_fishing",
     "fb_quiet_blocks"
   ],
-  "eventsSeen": "81/84",
+  "eventsSeen": "90/93",
   "runsWithRepeatedUniqueEvents": 0,
   "invalidInventoryRuns": 0,
-  "avgUniqueEventsPerRun": 26.8
+  "avgUniqueEventsPerRun": 25.9
 }
