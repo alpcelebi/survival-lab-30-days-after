@@ -1,13 +1,14 @@
 import { Backpack, CircleCheck, Sunrise, TriangleAlert } from 'lucide-react';
 import { useGame } from '../../../hooks/useGame';
 import { useT, type TKey } from '../../../locales/i18n';
-import { CHAPTERS, TOTAL_DAYS, WEATHER, chapterOf } from '../../../game/balance/config';
-import { CHAPTER_TITLES } from '../../../game/engine/game';
+import { WEATHER, chapterOf, isChapterStart } from '../../../game/balance/config';
+import { chapterTitlesOf } from '../../../game/engine/game';
+import { SCENARIOS, totalDaysOf } from '../../../game/scenarios/scenarios';
 import { capacityOf, loadOf } from '../../../game/engine/inventory';
 import { STAT_KEYS, type GameState, type ItemId } from '../../../game/models/types';
 import { ITEMS } from '../../../game/items/items';
 import type { PanelId } from '../GameNav';
-import { ChapterArt } from '../../../assets/art';
+import { ChapterArt, SceneArt } from '../../../assets/art';
 import { WEATHER_ICON } from '../../../components/icons';
 import { statLevel } from '../../../components/StatMeter';
 import { useActionLock } from '../../../components/hooks';
@@ -42,20 +43,21 @@ export function MorningPanel({ onInspect }: { onInspect: (p: PanelId) => void })
   const { t, L } = useT();
   const lock = useActionLock(state?.phase, 4000);
   if (!state) return null;
-  const chapter = chapterOf(state.day);
-  const chapterStart = state.day === 1 || CHAPTERS.some((c) => c.start === state.day);
+  const total = totalDaysOf(state);
+  const chapter = chapterOf(state.day, total);
+  const chapterStart = isChapterStart(state.day, total);
   const warns = warningsFor(state, t);
   const WIcon = WEATHER_ICON[state.weather];
-  const left = TOTAL_DAYS - state.day;
+  const left = total - state.day;
 
   return (
     <section className="phase phase--morning" aria-labelledby="morning-h">
       {chapterStart && (
         <div className="chapter-card">
-          <ChapterArt chapter={chapter} className="chapter-card__art" />
+          {(state.scenario ?? 'city') === 'city' ? <ChapterArt chapter={chapter} className="chapter-card__art" /> : <span className="chapter-card__art"><SceneArt id={SCENARIOS[state.scenario].scene} weather={state.weather} /></span>}
           <div className="chapter-card__text">
             <span className="kicker">{t('chapter.begins')}</span>
-            <p className="chapter-card__title">{L(CHAPTER_TITLES[chapter - 1])}</p>
+            <p className="chapter-card__title">{L(chapterTitlesOf(state)[chapter - 1])}</p>
           </div>
         </div>
       )}

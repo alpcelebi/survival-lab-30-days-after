@@ -218,15 +218,15 @@ describe('event selection', () => {
     const ids = new Set(Array.from({ length: 30 }, (_, i) => G.beginDay(morningOf(4, 'story', i + 1)).currentEventId));
     expect(ids.size).toBeGreaterThan(2);
   });
-  it.each(EVENTS.filter((e) => e.fixedDay).map((e) => [e.fixedDay!, e.id] as const))('fixed milestone on day %i is %s', (day, id) => {
-    const s = G.beginDay(morningOf(day));
+  it.each(EVENTS.filter((e) => e.fixedDay).map((e) => [e.fixedDay!, e.id, e.scenario ?? 'city'] as const))('fixed milestone on day %i is %s (%s)', (day, id, sc) => {
+    const s = G.beginDay(morningOf(day, 'story', 42, sc));
     expect(s.currentEventId).toBe(id);
-    expect(selectEvent(morningOf(day), new Rng(1)).source).toBe('fixed');
+    expect(selectEvent(morningOf(day, 'story', 42, sc), new Rng(1)).source).toBe('fixed');
   });
   it('random days never pick fixed, scheduled-only or delayed events', () => {
     for (let seed = 1; seed <= 60; seed++) {
       const day = 3 + (seed % 20);
-      if (EVENTS.some((e) => e.fixedDay === day)) continue;
+      if (EVENTS.some((e) => e.fixedDay === day && !e.scenario)) continue;
       const s = morningOf(day, 'survivor', seed);
       const ev = EVENT_MAP[G.beginDay(s).currentEventId!];
       expect(ev.fixedDay).toBeUndefined();
@@ -407,7 +407,7 @@ describe('risk', () => {
 
 describe('day and chapter progression', () => {
   it('chapterOf boundaries', () => {
-    expect([1, 5, 6, 10, 11, 17, 18, 24, 25, 30].map(chapterOf)).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+    expect([1, 5, 6, 10, 11, 17, 18, 24, 25, 30].map((d) => chapterOf(d))).toEqual([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
     expect(CHAPTERS.map((c) => [c.start, c.end])).toEqual([[1, 5], [6, 10], [11, 17], [18, 24], [25, 30]]);
   });
   it('nextDay advances one day, applies tomorrow weather and logs a chapter entry when crossing a boundary', () => {

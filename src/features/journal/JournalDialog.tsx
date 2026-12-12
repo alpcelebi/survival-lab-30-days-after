@@ -3,8 +3,9 @@ import { BookOpen, CircleCheck, CircleDot, Circle } from 'lucide-react';
 import { useGame } from '../../hooks/useGame';
 import { useT } from '../../locales/i18n';
 import { Dialog } from '../../components/Dialog';
-import { CHAPTERS, chapterOf } from '../../game/balance/config';
-import { CHAPTER_TITLES } from '../../game/engine/game';
+import { chapterOf, chaptersOf } from '../../game/balance/config';
+import { chapterTitlesOf } from '../../game/engine/game';
+import { totalDaysOf } from '../../game/scenarios/scenarios';
 import type { JournalEntry } from '../../game/models/types';
 import { objectivesFor } from './objectives';
 
@@ -32,7 +33,9 @@ export default function JournalDialog({ onClose }: { onClose: () => void }) {
     setTab(TABS[n]);
     tabRefs.current[n]?.focus();
   };
-  const ch = chapterOf(state.day);
+  const total = totalDaysOf(state);
+  const ch = chapterOf(state.day, total);
+  const CHAPTER_TITLES = chapterTitlesOf(state);
 
   return (
     <Dialog open onClose={onClose} title={t('journal.title')} icon={<BookOpen aria-hidden="true" className="dialog__icon" />} size="lg">
@@ -83,7 +86,7 @@ export default function JournalDialog({ onClose }: { onClose: () => void }) {
             {objectivesFor(state).map((o, i) => (
               <li key={i} className={`objective${o.done ? ' is-done' : ''}${o.main ? ' is-main' : ''}`}>
                 {o.done ? <CircleCheck aria-hidden="true" /> : <CircleDot aria-hidden="true" />}
-                <span>{t(o.key, o.vars)}</span>
+                <span>{o.text ? L(o.text) : t(o.key, o.vars)}</span>
                 {o.done && <span className="sr-only"> ({t('journal.completed')})</span>}
               </li>
             ))}
@@ -92,7 +95,7 @@ export default function JournalDialog({ onClose }: { onClose: () => void }) {
 
         {tab === 'chapters' && (
           <ol className="chapters">
-            {CHAPTERS.map((c) => {
+            {chaptersOf(total).map((c) => {
               const status = c.n < ch ? 'completed' : c.n === ch ? 'current' : 'upcoming';
               const len = c.end - c.start + 1;
               const prog = status === 'completed' ? 1 : status === 'current' ? (state.day - c.start + (state.phase === 'night' ? 1 : 0.5)) / len : 0;

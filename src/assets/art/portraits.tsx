@@ -171,6 +171,129 @@ const DEFS: Record<CharacterId, { bg: string; accent: string; art: ReactNode }> 
       <path d="M0,470H400V500H0Z" fill="#141513" opacity="0.5" />
     </g>,
   },
+  // ---------------------------------------------------------------- scenario characters
+  leyla: {
+    bg: '#23404a', accent: '#e0c27a',
+    art: <Bust skin={SK.e} hair="#1e1612" coat="#2c3a5a" light="left"
+      hairBack="M132,250C118,150 156,100 200,98C246,100 284,150 268,250L252,250C258,190 240,160 200,158C160,160 142,190 148,250Z"
+      hairFront="M142,186C140,126 176,104 210,106C246,110 264,140 258,184C236,154 206,142 176,148C160,156 150,168 142,186Z"
+      coatPath="M44,500C50,410 106,352 166,334L200,370L234,334C294,352 350,410 356,500Z"
+      under={<path d="M166,334L200,370L234,334L222,316H178Z" fill="#e8e2cc" />}
+      over={<g><path d="M170,346C190,372 230,380 262,350L276,372C240,404 186,396 160,364Z" fill={P.red} opacity="0.85" />
+        <path d="M120,420h50v8h-50Z" fill="#e0c27a" /><circle cx="300" cy="80" r="40" fill="#f2d79a" opacity="0.25" /></g>} />,
+  },
+  tomas: {
+    bg: '#3a3a2a', accent: '#d8c690',
+    art: <Bust skin={SK.d} hair="#7a6a52" coat="#2c2c30" light="right" mouth="M186,258q14,-4 28,2"
+      hairFront="M142,178C138,126 172,104 208,106C244,108 264,132 258,176C244,150 214,138 186,140C164,144 150,156 142,178Z"
+      coatPath="M36,500C44,404 108,348 168,330L200,360L232,330C292,348 356,404 364,500Z"
+      under={<g><path d="M168,330L200,420L232,330Z" fill="#e8e2cc" /><path d="M192,350L200,440L208,350L200,340Z" fill="#7a2a24" /></g>}
+      over={<g><path d="M150,250C154,290 180,304 200,304C220,304 246,290 250,250C240,272 220,282 200,282C180,282 160,272 150,250Z" fill="#6a5a44" opacity="0.6" />
+        <path d="M280,420h70v56h-70Z" fill="#4a3a2a" /><path d="M300,420v-10h30v10" stroke="#d8c690" strokeWidth="4" fill="none" /><circle cx="140" cy="456" r="14" fill="none" stroke="#d8c690" strokeWidth="4" /></g>} />,
+  },
+  ayaz: {
+    bg: '#2a3a48', accent: '#cfe0ea',
+    art: <Bust skin={SK.c} hair="#2a2420" coat="#b0402c" light="left" age={0.5}
+      coatPath="M30,500C40,400 104,344 166,326H234C296,344 360,400 370,500Z"
+      over={<g><path d="M136,182C132,110 268,110 264,182C250,150 230,132 200,132C170,132 150,150 136,182Z" fill="#3a4a5a" />
+        <path d="M136,170h128v18h-128Z" fill="#d8d0c0" /><path d="M150,246C150,306 180,322 200,322C220,322 250,306 250,246C240,276 220,288 200,288C180,288 160,276 150,246Z" fill="#2a2420" />
+        <path d="M166,326C180,360 220,360 234,326" stroke="#2c2c2c" strokeWidth="14" fill="none" />
+        <path d="M300,500L320,300l8,0L330,500Z" fill="#7d827c" /><path d="M312,300l24,-12l4,10l-20,8Z" fill="#cfd6d2" /></g>} />,
+  },
+  greta: {
+    bg: '#33404a', accent: '#e8eef0',
+    art: <Bust skin={SK.d} hair="#d8c08a" coat="#3a5a6a" light="right" age={0.3}
+      hairBack="M126,300C110,180 150,100 200,98C250,100 290,180 274,300L256,300C262,220 246,170 200,168C154,170 138,220 144,300Z"
+      hairFront="M142,190C142,128 176,106 208,106C244,108 262,140 258,188C236,152 200,144 170,150Z"
+      over={<g><circle cx="178" cy="198" r="18" fill="none" stroke="#c9b48a" strokeWidth="4" /><circle cx="222" cy="198" r="18" fill="none" stroke="#c9b48a" strokeWidth="4" /><path d="M196,198h8" stroke="#c9b48a" strokeWidth="4" />
+        <path d="M150,380c20,40 60,50 80,30" stroke="#9aa6aa" strokeWidth="6" fill="none" /><circle cx="236" cy="406" r="12" fill="#9aa6aa" />
+        <path d="M120,340h36v36h-36ZM132,344v28M124,358h28" stroke="#e8e2cc" strokeWidth="5" fill={P.red} /></g>} />,
+  },
+  chen: {
+    bg: '#4a2a22', accent: '#f0b080',
+    art: <Bust skin={SK.a} hair="#141414" coat="#d8d4cc" light="left"
+      hairFront="M140,196C136,124 176,100 210,104C248,108 268,140 260,192C246,160 230,150 214,138C200,156 170,150 160,150C150,164 144,176 140,196Z"
+      coatPath="M40,500C46,404 104,348 166,330H234C296,348 354,404 360,500Z"
+      over={<g><path d="M120,330C130,280 270,280 280,330L290,360C250,340 150,340 110,360Z" fill="#9aa2a8" />
+        <path d="M80,420h60v14h-60Z" fill="#e08050" /><path d="M120,410c-6,-30 10,-50 30,-56c-4,20 -14,40 -30,56Z" fill="#6b8a4a" />
+        <path d="M250,400h70v40h-70Z" fill="#4a5a6a" /><path d="M262,420h46" stroke="#62e0c0" strokeWidth="3" /></g>} />,
+  },
+  orion: {
+    bg: '#14181e', accent: '#ff6a3a',
+    art: <g>
+      <circle cx="200" cy="230" r="150" fill="#1e242c" stroke="#3a4250" strokeWidth="10" />
+      <circle cx="200" cy="230" r="110" fill="#0e1014" stroke="#2c323c" strokeWidth="6" />
+      {Array.from({ length: 12 }, (_, i) => <path key={i} d="M200,96v18" stroke="#3a4250" strokeWidth="6" transform={`rotate(${i * 30} 200 230)`} />)}
+      <circle cx="200" cy="230" r="64" fill="#3a1208" />
+      <circle cx="200" cy="230" r="44" fill="#ff6a3a" />
+      <circle cx="200" cy="230" r="22" fill="#ffd0a0" />
+      <circle cx="186" cy="214" r="8" fill="#ffffff" opacity="0.8" />
+      <path d="M40,440h320M60,470h280" stroke="#ff6a3a" strokeWidth="3" opacity="0.4" />
+    </g>,
+  },
+  // ---------------------------------------------------------------- creature nemeses
+  oneEye: {
+    bg: '#2e2a26', accent: '#d8c08a',
+    art: <g>
+      <path d="M40,500C60,380 110,320 200,320C290,320 340,380 360,500Z" fill="#4a4640" />
+      <path d="M118,150L96,40L176,120ZM282,150L304,40L224,120Z" fill="#3a3632" />
+      <path d="M120,160C120,90 280,90 280,160C290,220 270,280 240,320C220,350 180,350 160,320C130,280 110,220 120,160Z" fill="#6a645a" />
+      <path d="M150,250C160,330 240,330 250,250C250,300 230,350 200,352C170,350 150,300 150,250Z" fill="#3a3632" />
+      <path d="M170,300C170,280 230,280 230,300C230,320 170,320 170,300Z" fill="#141210" />
+      <path d="M176,316l6,22l6,-20M212,318l6,20l6,-22" fill="#e8e2cc" />
+      <path d="M146,190q22,-12 40,4q-20,10 -40,-4Z" fill="#d8c08a" /><circle cx="168" cy="193" r="6" fill="#141210" />
+      <path d="M214,194q22,-16 40,-4q-18,14 -40,4Z" fill="#b8b4aa" opacity="0.9" />
+      <path d="M220,160L250,232M226,170l8,-4M234,190l8,-4M242,210l8,-4" stroke="#2a2622" strokeWidth="4" />
+      <path d="M90,380l40,-20M300,360l30,24" stroke="#2a2622" strokeWidth="6" opacity="0.5" />
+    </g>,
+  },
+  oldScar: {
+    bg: '#1e3430', accent: '#c9d08a',
+    art: <g>
+      <path d="M0,330C80,310 320,310 400,330V500H0Z" fill="#1a2e2a" />
+      <path d="M0,330C80,320 120,340 200,334C280,328 320,320 400,330" stroke="#6a9a8a" strokeWidth="3" fill="none" opacity="0.6" />
+      <path d="M40,300C80,240 160,220 240,226C320,232 380,270 400,300C360,330 300,340 220,338C140,336 80,330 40,300Z" fill="#4a5a3a" />
+      <path d="M40,300C100,310 200,316 300,306C340,302 370,300 400,300C360,320 300,328 220,328C140,328 80,320 40,300Z" fill="#c9c08a" />
+      <path d="M60,300l10,-12l8,14l10,-14l8,14l10,-14l8,14l10,-14l8,14l10,-14l8,14l10,-14l8,14" stroke="#e8e2cc" strokeWidth="3" fill="none" />
+      {[100, 150, 200, 250, 300].map((x) => <path key={x} d={`M${x},236l12,-16l12,16Z`} fill="#3a4a2e" />)}
+      <circle cx="290" cy="244" r="16" fill="#3a4a2e" /><circle cx="292" cy="244" r="10" fill="#e0d040" /><path d="M292,236v16" stroke="#141210" strokeWidth="4" />
+      <path d="M120,256C150,244 190,250 220,262" stroke="#d8d4c0" strokeWidth="5" fill="none" />
+    </g>,
+  },
+  ghost: {
+    bg: '#2a3440', accent: '#e8eef0',
+    art: <g>
+      <path d="M20,500C30,360 100,290 200,290C300,290 370,360 380,500Z" fill="#c9ccc4" />
+      <circle cx="120" cy="120" r="34" fill="#d8dbd2" /><circle cx="280" cy="120" r="34" fill="#d8dbd2" />
+      <circle cx="120" cy="120" r="16" fill="#9aa09a" /><circle cx="280" cy="120" r="16" fill="#9aa09a" />
+      <path d="M110,190C110,110 290,110 290,190C300,260 270,320 200,330C130,320 100,260 110,190Z" fill="#e2e4dc" />
+      <path d="M150,240C150,300 250,300 250,240C250,290 230,320 200,322C170,320 150,290 150,240Z" fill="#c4c6bc" />
+      <path d="M178,246C178,232 222,232 222,246C222,262 178,262 178,246Z" fill="#1a1c1e" />
+      <path d="M160,272Q200,330 240,272Q200,292 160,272Z" fill="#3a0e10" />
+      <path d="M168,276l6,16l6,-13M220,279l6,13l6,-16M186,286l-2,10M214,286l2,10" fill="#f0ece0" stroke="#f0ece0" strokeWidth="2" />
+      <path d="M146,180l36,14M254,180l-36,14" stroke="#5a5e58" strokeWidth="7" strokeLinecap="round" />
+      <ellipse cx="168" cy="202" rx="9" ry="6" fill="#6a1010" /><ellipse cx="232" cy="202" rx="9" ry="6" fill="#6a1010" />
+      <circle cx="168" cy="202" r="3" fill="#141210" /><circle cx="232" cy="202" r="3" fill="#141210" />
+      <path d="M126,330l-30,90M150,340l-14,80M274,330l30,90M250,340l14,80" stroke="#8a2a24" strokeWidth="4" opacity="0.7" />
+      {Array.from({ length: 30 }, (_, i) => <circle key={i} cx={(i * 97) % 400} cy={(i * 53) % 500} r={1.5 + (i % 3)} fill="#ffffff" opacity="0.5" />)}
+    </g>,
+  },
+  crawler: {
+    bg: '#3a1a14', accent: '#ff5a3a',
+    art: <g>
+      <path d="M0,380C100,360 300,360 400,380V500H0Z" fill="#6a2a1a" />
+      {[[-1, 120], [-1, 200], [-1, 280], [1, 120], [1, 200], [1, 280]].map(([s, y], i) => (
+        <path key={i} d={`M${200 + s * 70},${y + 40}L${200 + s * 150},${y - 10}L${200 + s * 180},${y + 140}`} stroke="#9aa0a8" strokeWidth="10" fill="none" strokeLinejoin="round" />
+      ))}
+      <ellipse cx="200" cy="250" rx="90" ry="70" fill="#5a606a" />
+      <ellipse cx="200" cy="236" rx="70" ry="44" fill="#7a808a" />
+      <path d="M150,220h100" stroke="#3a3e44" strokeWidth="5" />
+      <rect x="170" y="150" width="60" height="44" rx="10" fill="#3a3e44" />
+      <circle cx="200" cy="172" r="16" fill="#ff5a3a" /><circle cx="200" cy="172" r="7" fill="#ffd0a0" />
+      <path d="M200,188L200,400" stroke="#ff5a3a" strokeWidth="4" opacity="0.7" /><circle cx="200" cy="400" r="10" fill="#ffb060" opacity="0.7" />
+      <path d="M160,270h16M224,270h16" stroke="#e0b030" strokeWidth="6" />
+    </g>,
+  },
 };
 
 export function Portrait({ id, className }: { id: CharacterId; className?: string }) {

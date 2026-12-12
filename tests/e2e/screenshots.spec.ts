@@ -36,6 +36,9 @@ for (const w of widths) {
       await page.goto('/');
       await page.getByRole('button', { name: 'New Game' }).click();
       await page.waitForTimeout(300);
+      await shot('scenarios');
+      await page.locator('[data-scenario="city"]').click();
+      await page.waitForTimeout(300);
       await shot('intro');
       await page.evaluate((st) => localStorage.setItem('survivallab.save', JSON.stringify(st)), day30StateFor('evacuation'));
       await page.goto('/');

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as G from '../game/engine/game';
 import { evaluateAchievements } from '../game/achievements/achievements';
-import type { AchievementContext, Difficulty, GameState, ItemId, Profile } from '../game/models/types';
+import type { AchievementContext, Difficulty, GameState, ItemId, Profile, ScenarioId } from '../game/models/types';
 import * as S from '../services/storage/storage';
 import type { Settings } from '../services/storage/storage';
 
@@ -10,7 +10,7 @@ import type { Settings } from '../services/storage/storage';
  * achievements and profile statistics. Every engine transition is phase-guarded,
  * so rapid double clicks can never apply an action twice.
  */
-export type Screen = 'menu' | 'intro' | 'game' | 'achievements' | 'statistics' | 'settings' | 'howto' | 'credits' | 'ending';
+export type Screen = 'menu' | 'scenario' | 'intro' | 'game' | 'achievements' | 'statistics' | 'settings' | 'howto' | 'credits' | 'ending';
 
 interface Ctx {
   screen: Screen;
@@ -25,7 +25,10 @@ interface Ctx {
   storageOk: boolean;
   toasts: string[];           // achievement ids waiting to be shown
   dismissToast: () => void;
-  newGame: (d: Difficulty, seed?: number) => void;
+  newGame: (d: Difficulty, seed?: number, scenario?: ScenarioId) => void;
+  /** Scenario chosen on the selection screen (used by the intro). */
+  pendingScenario: ScenarioId;
+  setPendingScenario: (s: ScenarioId) => void;
   continueGame: () => void;
   beginDay: () => void;
   choose: (choiceId: string) => void;
@@ -49,6 +52,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile>(() => S.loadProfile());
   const [settings, setSettingsState] = useState<Settings>(() => S.loadSettings());
   const [screen, setScreen] = useState<Screen>('menu');
+  const [pendingScenario, setPendingScenario] = useState<ScenarioId>('city');
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [toasts, setToasts] = useState<string[]>([]);
   const stateRef = useRef(state);
@@ -116,8 +120,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     hasSave: !!state && state.phase !== 'ended',
     saveRecovered: initial.recovered, lastSavedAt, storageOk: S.storageAvailable(), toasts,
     dismissToast: () => setToasts((t) => t.slice(1)),
-    newGame: (d, seed) => {
-      const s = G.newGame(d, seed);
+    pendingScenario, setPendingScenario,
+    newGame: (d, seed, scenario) => {
+      const s = G.newGame(d, seed, scenario ?? pendingScenario);
       const p = { ...profileRef.current, stats: { ...profileRef.current.stats, gamesStarted: profileRef.current.stats.gamesStarted + 1 } };
       profileRef.current = p; setProfile(p); S.saveProfile(p);
       commit(s, null, 'choice');

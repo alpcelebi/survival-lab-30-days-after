@@ -2,6 +2,7 @@
 import { EVENTS } from '../src/game/events';
 import { ITEMS } from '../src/game/items/items';
 import { CHARACTER_IDS } from '../src/game/characters/characters';
+import { SCENARIOS } from '../src/game/scenarios/scenarios';
 import { LOCATIONS } from '../src/game/world/locations';
 import { SCENE_IDS as SCENES_RO } from '../src/game/world/scenes';
 const SCENE_IDS: readonly string[] = SCENES_RO;
@@ -47,6 +48,13 @@ for (const ev of EVENTS) {
   chkCond(ev.conditions, `${ev.id}.conditions`);
   (ev.characters ?? []).forEach((k) => { if (!CHARACTER_IDS.includes(k)) errors.push(`${ev.id}: unknown character ${k}`); });
   if (ev.location && !LOCATIONS[ev.location]) errors.push(`${ev.id}: unknown location ${ev.location}`);
+  const scn = ev.scenario ?? 'city';
+  if (ev.location && LOCATIONS[ev.location] && (LOCATIONS[ev.location].scenario ?? 'city') !== scn) errors.push(`${ev.id}: location ${ev.location} belongs to another scenario`);
+  if (ev.fixedDay && ev.fixedDay > SCENARIOS[scn].days) errors.push(`${ev.id}: fixedDay beyond scenario length`);
+  ev.choices.forEach((c) => [c.effect, c.risk?.effect].forEach((fx) => (fx?.schedule ?? []).forEach((sc) => {
+    const t = EVENTS.find((o) => o.id === sc.eventId);
+    if (t && (t.scenario ?? 'city') !== scn) errors.push(`${ev.id}: schedules ${sc.eventId} from another scenario`);
+  })));
   (ev.excludes ?? []).concat(ev.followUps ?? []).forEach((r) => { if (!eventIds.has(r)) errors.push(`${ev.id}: unknown ref ${r}`); });
   if (ev.minDay > ev.maxDay) errors.push(`${ev.id}: minDay > maxDay`);
   if (ev.scheduledOnly && !EVENTS.some((o) => o.choices.some((c) => [c.effect, c.risk?.effect].some((f) => f?.schedule?.some((s) => s.eventId === ev.id))))) errors.push(`${ev.id}: scheduledOnly but never scheduled`);

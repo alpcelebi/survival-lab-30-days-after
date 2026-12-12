@@ -13,11 +13,21 @@ export const STAT_KEYS: StatKey[] = ['health', 'food', 'water', 'energy', 'moral
 
 export type Difficulty = 'story' | 'survivor' | 'nightmare';
 
+/** Playable scenarios. 'city' is the original Merrow campaign. */
+export type ScenarioId = 'city' | 'island' | 'blizzard' | 'mars';
+export const SCENARIO_IDS: ScenarioId[] = ['city', 'island', 'blizzard', 'mars'];
+
 export type WeatherId = 'clear' | 'cloudy' | 'rain' | 'heavyRain' | 'cold' | 'fog' | 'storm';
 
 export type LocationId =
   | 'residential' | 'grocery' | 'pharmacy' | 'school' | 'hospital' | 'industrial'
-  | 'station' | 'rooftop' | 'camp' | 'evacZone' | 'radioTower' | 'riverside';
+  | 'station' | 'rooftop' | 'camp' | 'evacZone' | 'radioTower' | 'riverside'
+  // Desert island
+  | 'crashBeach' | 'jungle' | 'spring' | 'reef' | 'cliffs' | 'seaCave' | 'researchHut'
+  // Blizzard
+  | 'busWreck' | 'pineForest' | 'frozenLake' | 'skiLodge' | 'rangerPost' | 'highPass' | 'reliefCamp'
+  // Mars
+  | 'habModule' | 'greenhouse' | 'solarField' | 'commsDish' | 'iceCrater' | 'lavaTube' | 'ascentPad';
 
 export type CharacterId =
   | 'nadia'   // former emergency medical worker
@@ -28,7 +38,18 @@ export type CharacterId =
   | 'silas'   // unreliable trader
   | 'ozan'    // former radio technician
   | 'iris'    // mysterious survivor with incomplete evacuation knowledge
-  | 'novaks'; // a family searching for shelter
+  | 'novaks'  // a family searching for shelter
+  | 'leyla'   // island: flight attendant
+  | 'tomas'   // island: hoarding passenger
+  | 'ayaz'    // blizzard: mountain guide
+  | 'greta'   // blizzard: stranded doctor
+  | 'chen'    // mars: station biologist
+  | 'orion'   // mars: station AI
+  // Creature nemeses (one per scenario)
+  | 'oneEye'  // city: giant feral pack leader
+  | 'oldScar' // island: saltwater crocodile
+  | 'ghost'   // blizzard: white grizzly
+  | 'crawler';// mars: rogue maintenance drone
 
 /** Narrative state of a character. 'unknown' = never met. */
 export type CharState = 'unknown' | 'met' | 'ally' | 'companion' | 'estranged' | 'hostile' | 'missing' | 'gone' | 'safe';
@@ -38,7 +59,10 @@ export type ItemId =
   | 'firstAid' | 'bandage' | 'painkillers' | 'flashlight' | 'batteries' | 'radio'
   | 'blanket' | 'backpack' | 'raincoat' | 'boots' | 'rope' | 'multitool' | 'repairKit'
   | 'cityMap' | 'compass' | 'journal' | 'accessCard' | 'shelterKey' | 'radioPart'
-  | 'communityToken' | 'evacDocument' | 'photograph' | 'evacMap';
+  | 'communityToken' | 'evacDocument' | 'photograph' | 'evacMap'
+  // Scenario items
+  | 'coconut' | 'fish' | 'spear' | 'flareGun' | 'firewood' | 'thermos' | 'snowshoes' | 'handWarmers'
+  | 'oxygenCanister' | 'ration' | 'powerCell' | 'sealant';
 
 export type ItemCategory =
   | 'food' | 'water' | 'medical' | 'tool' | 'clothing' | 'equipment'
@@ -47,9 +71,10 @@ export type ItemCategory =
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'unique';
 
 export type EventCategory =
-  | 'main' | 'exploration' | 'survivor' | 'moral' | 'weather' | 'shelter' | 'delayed' | 'rare';
+  | 'main' | 'exploration' | 'survivor' | 'moral' | 'weather' | 'shelter' | 'delayed' | 'rare' | 'threat';
 
-export type ShelterId = 'none' | 'apartment' | 'school' | 'camp' | 'station' | 'rooftop' | 'workshop';
+export type ShelterId = 'none' | 'apartment' | 'school' | 'camp' | 'station' | 'rooftop' | 'workshop'
+  | 'fuselage' | 'palmHut' | 'cave' | 'bus' | 'snowCave' | 'lodge' | 'ranger' | 'habitat' | 'lavaShelter' | 'rover';
 
 export interface ShelterState {
   id: ShelterId;
@@ -140,6 +165,8 @@ export interface Choice {
 
 export interface GameEvent {
   id: string;
+  /** Scenario this event belongs to (default 'city'). */
+  scenario?: ScenarioId;
   category: EventCategory;
   title: Loc;
   text: Loc;
@@ -204,6 +231,7 @@ export interface ItemDef {
 
 export interface LocationDef {
   id: LocationId;
+  scenario?: ScenarioId;
   name: Loc;
   desc: Loc;
   x: number; y: number;        // map position in % (0-100)
@@ -213,7 +241,10 @@ export interface LocationDef {
 
 export type Phase = 'morning' | 'event' | 'outcome' | 'camp' | 'night' | 'ended';
 
-export type EndingId = 'evacuation' | 'community' | 'lone' | 'guardian' | 'lostSignal' | 'newBeginning';
+export type EndingId = 'evacuation' | 'community' | 'lone' | 'guardian' | 'lostSignal' | 'newBeginning'
+  | 'islandRescue' | 'islandRaft' | 'islandCastaway'
+  | 'blizzardSafeZone' | 'blizzardAirlift' | 'blizzardThaw'
+  | 'marsRescue' | 'marsAscent' | 'marsLastLog';
 
 export interface JournalEntry {
   day: number;
@@ -248,6 +279,8 @@ export interface NightReport {
   nextWeather: WeatherId;
   notes: Loc[];
   achievements: string[];
+  /** A night attack or disaster, if one happened. */
+  threat?: { text: Loc; repelled: boolean };
 }
 
 export interface GameOverInfo { cause: 'health'; text: Loc; day: number }
@@ -259,6 +292,8 @@ export interface RunStats {
   locationsVisited: number;
   risksTaken: number;
   risksFailed: number;
+  threatsFaced?: number;
+  threatsRepelled?: number;
   campActions: number;
 }
 
@@ -266,6 +301,7 @@ export interface GameState {
   version: number;
   seed: number;
   rngState: number;
+  scenario: ScenarioId;
   difficulty: Difficulty;
   day: number;                 // 1..30
   phase: Phase;
@@ -302,6 +338,7 @@ export interface GameState {
 
 export interface EndingDef {
   id: EndingId;
+  scenario?: ScenarioId;
   title: Loc;
   text: Loc;
   art: string;
@@ -336,6 +373,8 @@ export interface Profile {
     deaths: number;
     totalDays: number;
     eventsSeen: string[];
+    threatsRepelled?: number;
+    scenariosCompleted?: ScenarioId[];
   };
 }
 

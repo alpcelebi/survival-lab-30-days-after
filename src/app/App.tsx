@@ -9,6 +9,7 @@ import { useAppEffects } from './useAppEffects';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 
 const Intro = lazy(() => import('../features/intro/Intro'));
+const ScenarioSelect = lazy(() => import('../features/scenario/ScenarioSelect'));
 const EndingScreen = lazy(() => import('../features/ending/EndingScreen'));
 const AchievementsScreen = lazy(() => import('../features/achievements/AchievementsScreen'));
 const StatisticsScreen = lazy(() => import('../features/statistics/StatisticsScreen'));
@@ -24,6 +25,7 @@ function Loading() {
 function CurrentScreen() {
   const { screen, state } = useGame();
   switch (screen) {
+    case 'scenario': return <ScenarioSelect />;
     case 'intro': return <Intro />;
     case 'game': return state ? <GameScreen /> : <MainMenu />;
     case 'ending': return <EndingScreen />;

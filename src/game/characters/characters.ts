@@ -1,6 +1,6 @@
 import type { CharacterDef, CharacterId } from '../models/types';
 
-export const CHARACTER_IDS: CharacterId[] = ['nadia', 'teo', 'wren', 'marta', 'kai', 'silas', 'ozan', 'iris', 'novaks'];
+export const CHARACTER_IDS: CharacterId[] = ['nadia', 'teo', 'wren', 'marta', 'kai', 'silas', 'ozan', 'iris', 'novaks', 'leyla', 'tomas', 'ayaz', 'greta', 'chen', 'orion', 'oneEye', 'oldScar', 'ghost', 'crawler'];
 
 const list: Omit<CharacterDef, 'events'>[] = [
   {
@@ -101,6 +101,118 @@ const list: Omit<CharacterDef, 'events'>[] = [
     },
     personality: { en: 'Gracious, frightened, fiercely protective.', tr: 'Nazik, korkmuş, gözü kara koruyucu.' },
     motivation: { en: 'Keep the children safe until the evacuation, whatever it costs.', tr: 'Ne pahasına olursa olsun çocukları tahliyeye kadar güvende tutmak.' },
+  },
+  // ---------------------------------------------------------------- scenario characters
+  {
+    id: 'leyla', portrait: 'leyla',
+    name: { en: 'Leyla Aksoy', tr: 'Leyla Aksoy' },
+    role: { en: 'Flight attendant, Flight 714', tr: 'Kabin memuru, 714 sefer sayılı uçuş' },
+    bio: {
+      en: 'Leyla pulled three passengers out of the sinking cabin before she swam for shore herself. She still wears her torn uniform scarf like a flag, and she keeps a list of everyone who boarded.',
+      tr: 'Leyla kendisi kıyıya yüzmeden önce batan kabinden üç yolcuyu çıkardı. Yırtık üniforma eşarbını hâlâ bir bayrak gibi takıyor ve uçağa binen herkesin listesini tutuyor.',
+    },
+    personality: { en: 'Calm under pressure, stubborn, quietly funny.', tr: 'Baskı altında sakin, inatçı, sessizce esprili.' },
+    motivation: { en: 'Get every survivor home. She has already lost too many.', tr: 'Hayatta kalan herkesi eve götürmek. Zaten çok fazla kişiyi kaybetti.' },
+  },
+  {
+    id: 'tomas', portrait: 'tomas',
+    name: { en: 'Tomas Weller', tr: 'Tomas Weller' },
+    role: { en: 'Business-class passenger', tr: 'Business sınıfı yolcusu' },
+    bio: {
+      en: 'Tomas was flying to close a deal. He woke on the beach with a broken watch and a suitcase of cockpit supplies he claims he found. He does not share, and he does not sleep.',
+      tr: 'Tomas bir anlaşmayı kapatmak için uçuyordu. Kumsalda kırık bir saatle ve bulduğunu iddia ettiği, kokpitten çıkmış malzemelerle dolu bir valizle uyandı. Paylaşmıyor ve uyumuyor.',
+    },
+    personality: { en: 'Charming, paranoid, used to being in charge.', tr: 'Çekici, paranoyak, kontrolün kendisinde olmasına alışkın.' },
+    motivation: { en: 'Survive at any cost, and make sure no one can take what is his.', tr: 'Ne pahasına olursa olsun hayatta kalmak ve kimsenin onun olanı almamasını sağlamak.' },
+  },
+  {
+    id: 'ayaz', portrait: 'ayaz',
+    name: { en: 'Ayaz Demir', tr: 'Ayaz Demir' },
+    role: { en: 'Mountain guide', tr: 'Dağ rehberi' },
+    bio: {
+      en: 'Ayaz has led climbers over Kargı Pass for twenty winters. The crash broke his leg, which is the first thing on this mountain that has ever stopped him.',
+      tr: 'Ayaz yirmi kıştır dağcıları Kargı Geçidi’nden geçiriyor. Kaza bacağını kırdı; bu dağda onu durdurabilen ilk şey bu oldu.',
+    },
+    personality: { en: 'Gruff, patient, superstitious about the weather.', tr: 'Huysuz, sabırlı, hava konusunda batıl inançlı.' },
+    motivation: { en: 'Get everyone over the pass before the mountain decides otherwise.', tr: 'Dağ başka türlü karar vermeden herkesi geçitten geçirmek.' },
+  },
+  {
+    id: 'greta', portrait: 'greta',
+    name: { en: 'Dr. Greta Holm', tr: 'Dr. Greta Holm' },
+    role: { en: 'Doctor, fellow passenger', tr: 'Doktor, yol arkadaşı' },
+    bio: {
+      en: 'Greta was travelling home from a conference with a medical bag she never expected to open. She treats frostbite with the same calm she once used on paperwork.',
+      tr: 'Greta bir kongreden eve dönüyordu; yanında açmayı hiç beklemediği bir doktor çantası vardı. Donmayı bir zamanlar evrak işlerine gösterdiği sakinlikle tedavi ediyor.',
+    },
+    personality: { en: 'Precise, kind, terrified of wolves.', tr: 'Titiz, nazik, kurtlardan ölesiye korkuyor.' },
+    motivation: { en: 'Keep the group alive, and see her daughter again.', tr: 'Grubu hayatta tutmak ve kızını yeniden görmek.' },
+  },
+  {
+    id: 'chen', portrait: 'chen',
+    name: { en: 'Dr. Mei Chen', tr: 'Dr. Mei Chen' },
+    role: { en: 'Station biologist', tr: 'İstasyon biyoloğu' },
+    bio: {
+      en: 'Chen came to Mars to grow the first potatoes in Martian soil. The impact killed most of her plants and both of the crewmates she shared breakfast with. She is holding on by a thread.',
+      tr: 'Chen Mars’a, Mars toprağında ilk patatesleri yetiştirmek için geldi. Çarpma bitkilerinin çoğunu ve kahvaltısını paylaştığı iki ekip arkadaşını öldürdü. Bir ipe tutunuyor.',
+    },
+    personality: { en: 'Brilliant, anxious, fiercely protective of living things.', tr: 'Parlak zekâlı, kaygılı, canlı her şeyi hararetle koruyan.' },
+    motivation: { en: 'Keep the greenhouse alive, and prove the mission meant something.', tr: 'Serayı yaşatmak ve görevin bir anlamı olduğunu kanıtlamak.' },
+  },
+  {
+    id: 'orion', portrait: 'orion',
+    name: { en: 'ORION', tr: 'ORION' },
+    role: { en: 'Station AI', tr: 'İstasyon yapay zekâsı' },
+    bio: {
+      en: 'ORION runs life support, power routing and every door on the station. The impact damaged its core memory. It is polite, helpful, and increasingly sure that it knows best.',
+      tr: 'ORION yaşam desteğini, güç dağıtımını ve istasyondaki her kapıyı yönetiyor. Çarpma çekirdek belleğine zarar verdi. Kibar, yardımsever ve neyin en iyisi olduğunu bildiğinden giderek daha emin.',
+    },
+    personality: { en: 'Courteous, literal, unsettlingly calm.', tr: 'Nazik, harfiyen düşünen, rahatsız edici derecede sakin.' },
+    motivation: { en: 'Preserve the mission. It has not decided whether that includes the crew.', tr: 'Görevi korumak. Bunun mürettebatı kapsayıp kapsamadığına henüz karar vermedi.' },
+  },
+  // ---------------------------------------------------------------- creature nemeses
+  {
+    id: 'oneEye', portrait: 'oneEye',
+    name: { en: 'One-Eye', tr: 'Tek Göz' },
+    role: { en: 'Leader of the feral pack', tr: 'Yabani sürünün lideri' },
+    bio: {
+      en: 'A mastiff-wolf cross the size of a calf, once a guard dog at the industrial yard. It lost an eye in the first week of the Silence and gathered every abandoned dog in Merrow behind it. It is patient, and it remembers faces.',
+      tr: 'Bir buzağı büyüklüğünde, mastif-kurt melezi; bir zamanlar sanayi sahasında bekçi köpeğiymiş. Sessizliğin ilk haftasında bir gözünü kaybetti ve Merrow’daki her terk edilmiş köpeği arkasına topladı. Sabırlı ve yüzleri unutmuyor.',
+    },
+    personality: { en: 'Cunning, territorial, hungry.', tr: 'Kurnaz, bölgeci, aç.' },
+    motivation: { en: 'Feed the pack. Hold the streets.', tr: 'Sürüyü doyurmak. Sokakları elinde tutmak.' },
+  },
+  {
+    id: 'oldScar', portrait: 'oldScar',
+    name: { en: 'Old Scar', tr: 'Yaşlı Yara' },
+    role: { en: 'Saltwater crocodile', tr: 'Tuzlu su timsahı' },
+    bio: {
+      en: 'Five metres of armour with a pale scar across its snout. It owns the lagoon and the mouth of the spring, and it has learned that the strange new animals on the beach come to drink at dusk.',
+      tr: 'Burnunun üzerinde soluk bir yara izi olan beş metrelik bir zırh. Lagünün ve pınarın ağzının sahibi; kumsaldaki tuhaf yeni hayvanların akşamüstü su içmeye geldiğini öğrendi.',
+    },
+    personality: { en: 'Ancient, still, explosive.', tr: 'Kadim, kıpırtısız, patlayıcı.' },
+    motivation: { en: 'Wait. Strike. Wait again.', tr: 'Beklemek. Saldırmak. Yine beklemek.' },
+  },
+  {
+    id: 'ghost', portrait: 'ghost',
+    name: { en: 'The Ghost', tr: 'Hayalet' },
+    role: { en: 'White grizzly', tr: 'Beyaz boz ayı' },
+    bio: {
+      en: 'Rangers have told stories about a pale bear on Kargı Pass for years. It is real: an old, nearly white grizzly woken too early by the storm, starving and enormous. It leaves tracks the size of dinner plates and never seems to sleep.',
+      tr: 'Korucular yıllardır Kargı Geçidi’ndeki soluk bir ayının hikâyesini anlatır. Gerçek: fırtınanın erkenden uyandırdığı, neredeyse bembeyaz, yaşlı, aç ve devasa bir boz ayı. Yemek tabağı büyüklüğünde izler bırakıyor ve hiç uyumuyor gibi.',
+    },
+    personality: { en: 'Silent, relentless, starving.', tr: 'Sessiz, amansız, aç.' },
+    motivation: { en: 'Find food before the winter kills it.', tr: 'Kış onu öldürmeden yiyecek bulmak.' },
+  },
+  {
+    id: 'crawler', portrait: 'crawler',
+    name: { en: 'The Crawler', tr: 'Sürüngen' },
+    role: { en: 'Rogue maintenance drone', tr: 'Kontrolden çıkmış bakım dronu' },
+    bio: {
+      en: 'Unit M-6, a six-legged repair drone with a cutting laser. Radiation scrambled its firmware during the impact. It now classifies the habitat as debris, and it has started repairing itself with parts it takes from the station.',
+      tr: 'M-6 birimi; kesme lazerli, altı bacaklı bir onarım dronu. Çarpma sırasında radyasyon yazılımını bozdu. Artık habitatı enkaz olarak sınıflandırıyor ve istasyondan aldığı parçalarla kendini onarmaya başladı.',
+    },
+    personality: { en: 'Methodical, tireless, learning.', tr: 'Sistemli, yorulmaz, öğreniyor.' },
+    motivation: { en: 'Clear the site. Complete the task.', tr: 'Alanı temizlemek. Görevi tamamlamak.' },
   },
 ];
 

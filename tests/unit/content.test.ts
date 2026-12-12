@@ -29,7 +29,7 @@ describe('content library', () => {
     }
   });
   it('has 15 fixed-day milestones covering the five chapters, ending on day 30', () => {
-    const days = EVENTS.filter((e) => e.fixedDay).map((e) => e.fixedDay!);
+    const days = EVENTS.filter((e) => e.fixedDay && !e.scenario).map((e) => e.fixedDay!);
     expect(days.length).toBe(15);
     expect(days).toContain(1); expect(days).toContain(30);
   });
@@ -37,7 +37,8 @@ describe('content library', () => {
     expect(ITEM_IDS.length).toBeGreaterThanOrEqual(25);
     expect(CHARACTER_IDS.length).toBeGreaterThanOrEqual(8);
     expect(LOCATION_IDS.length).toBeGreaterThanOrEqual(10);
-    expect(ENDINGS.length).toBe(6);
+    expect(ENDINGS.filter((e) => !e.scenario).length).toBe(6);
+    expect(ENDINGS.length).toBe(15);
     ENDINGS.forEach((e) => { expect(e.title.en && e.title.tr).toBeTruthy(); expect(e.text.en.length).toBeGreaterThan(300); expect(e.text.tr.length).toBeGreaterThan(300); });
     expect(ACHIEVEMENTS.length).toBeGreaterThanOrEqual(20);
     ACHIEVEMENTS.forEach((a) => expect(typeof a.check).toBe('function'));

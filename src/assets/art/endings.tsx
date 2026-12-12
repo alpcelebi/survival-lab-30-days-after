@@ -4,6 +4,7 @@ import { P, dots, f, foliage, grass, makeLook, mix, ridge, rr, type Look } from 
 import { City, Figure, Fire, Illustration, Lantern, LeafyTree, Smoke, type Ctx } from './layers';
 import { Seated } from './scenes/community';
 import type { ReactNode } from 'react';
+import { SCENARIO_ENDING_DRAW } from './scenes/scenarios';
 
 export const tune = (w: WeatherId, night: boolean, o: Partial<Look>): Look => ({ ...makeLook(w, night), ...o });
 
@@ -27,7 +28,8 @@ function Ship({ c, x, y, s, depth }: { c: Ctx; x: number; y: number; s: number; 
   );
 }
 
-const ART: Record<EndingId, { look: Look; horizon: number; draw: (c: Ctx) => ReactNode }> = {
+interface EndingDef { look: Look; horizon: number; draw: (c: Ctx) => ReactNode; sky?: boolean }
+const ART: Record<string, EndingDef> & Record<'lostSignal', EndingDef> = {
   evacuation: {
     look: DAWN, horizon: 600,
     draw: (c) => (
@@ -167,7 +169,24 @@ const ART: Record<EndingId, { look: Look; horizon: number; draw: (c: Ctx) => Rea
   },
 };
 
+const SUNSET = tune('clear', false, { skyTop: '#3a4a5e', skyMid: '#c08a6a', skyLow: '#f0b070', haze: '#c09a7a' });
+const SNOWDAWN = tune('cold', false, { skyTop: '#4a5e70', skyMid: '#a8b4c0', skyLow: '#f0d0b0', haze: '#c0c8cc', snow: false });
+const SNOWNIGHT = tune('cold', true, { snow: false });
+const SPRING = tune('clear', false, { skyTop: '#4e6a80', skyMid: '#a0b4b0', skyLow: '#e8d8a8', haze: '#b0b8a8' });
+const S = (look: Look, horizon: number, id: string) => ({ look, horizon, draw: SCENARIO_ENDING_DRAW[id] });
+Object.assign(ART, {
+  islandRescue: S(MORNING, 540, 'islandRescue'),
+  islandRaft: S(SUNSET, 520, 'islandRaft'),
+  islandCastaway: S(DUSK, 560, 'islandCastaway'),
+  blizzardSafeZone: S(SNOWDAWN, 500, 'blizzardSafeZone'),
+  blizzardAirlift: S(SNOWNIGHT, 560, 'blizzardAirlift'),
+  blizzardThaw: S(SPRING, 520, 'blizzardThaw'),
+  marsRescue: { ...S(MORNING, 600, 'marsRescue'), sky: false },
+  marsAscent: { ...S(GOLD, 640, 'marsAscent'), sky: false },
+  marsLastLog: { ...S(DUSK, 600, 'marsLastLog'), sky: false },
+});
+
 export function EndingArt({ id, className }: { id: EndingId; className?: string }) {
-  const a = ART[id] ?? ART.lostSignal;
-  return <Illustration seed={`ending-${id}`} look={a.look} draw={a.draw} horizon={a.horizon} className={className} />;
+  const a = (ART as Record<string, EndingDef>)[id] ?? ART.lostSignal;
+  return <Illustration seed={`ending-${id}`} look={a.look} draw={a.draw} horizon={a.horizon} sky={(a as EndingDef).sky} className={className} />;
 }

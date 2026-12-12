@@ -6,8 +6,10 @@ import { checkCondition } from './conditions';
 
 /** Deterministic ending resolution: first ending (by priority) whose conditions hold. */
 export function resolveEnding(s: GameState): EndingId {
-  for (const e of ENDINGS) if (checkCondition(s, e.conditions)) return e.id;
-  return 'lone';
+  const sc = s.scenario ?? 'city';
+  const list = ENDINGS.filter((e) => (e.scenario ?? 'city') === sc);
+  for (const e of list) if (checkCondition(s, e.conditions)) return e.id;
+  return list[list.length - 1]?.id ?? 'lone';
 }
 
 const WEATHER_NAMES: Record<string, Loc> = {
@@ -20,12 +22,30 @@ const WEATHER_NAMES: Record<string, Loc> = {
   storm: { en: 'as the storm tore at the city', tr: 'fırtına şehri parçalarken' },
 };
 
+const MARS_WEATHER: Record<string, Loc> = {
+  clear: { en: 'under a pale butterscotch sky', tr: 'soluk karamel rengi bir gökyüzünün altında' },
+  cloudy: { en: 'under a dusty sky', tr: 'tozlu bir gökyüzünün altında' },
+  cold: { en: 'in the deep Martian cold', tr: 'derin Mars soğuğunda' },
+  fog: { en: 'in a haze of red dust', tr: 'kızıl bir toz pusunun içinde' },
+  storm: { en: 'as the dust storm swallowed the sun', tr: 'toz fırtınası güneşi yutarken' },
+};
+const SNOW_WEATHER: Record<string, Loc> = {
+  fog: { en: 'lost in a whiteout', tr: 'beyaz körlüğün içinde kaybolmuş halde' },
+  storm: { en: 'as the blizzard howled', tr: 'kar fırtınası ulurken' },
+};
+
 /** Contextual game-over narrative built from the player's actual final circumstances. */
 export function gameOverText(s: GameState): Loc {
   const loc = LOCATIONS[s.location].name;
-  const w = WEATHER_NAMES[s.weather] ?? WEATHER_NAMES.cloudy;
+  const w = (s.scenario === 'mars' ? MARS_WEATHER[s.weather] : s.scenario === 'blizzard' ? SNOW_WEATHER[s.weather] : undefined) ?? WEATHER_NAMES[s.weather] ?? WEATHER_NAMES.cloudy;
   let causeEn: string; let causeTr: string;
-  if (s.stats.water <= 0) {
+  if (s.scenario === 'mars' && s.stats.water <= 0) {
+    causeEn = 'The oxygen ran out quietly. The gauges blinked red, your thoughts grew slow and warm, and then the station was silent.';
+    causeTr = 'Oksijen sessizce tükendi. Göstergeler kırmızı yanıp söndü, düşüncelerin yavaşladı ve ısındı, sonra istasyon sessizliğe gömüldü.';
+  } else if (s.scenario === 'blizzard' && (s.stats.energy <= 10 || WEATHER[s.weather].severity >= 2)) {
+    causeEn = 'The cold won in the end. You stopped shivering, which felt like a mercy, and fell asleep in the snow.';
+    causeTr = 'Sonunda soğuk kazandı. Titremen durdu, bu bir merhamet gibi geldi ve karın içinde uykuya daldın.';
+  } else if (s.stats.water <= 0) {
     causeEn = 'Thirst took the last of your strength. You had been rationing a few mouthfuls for days, and the city had nothing left to give.';
     causeTr = 'Susuzluk son gücünü de aldı. Günlerdir birkaç yudumu idareli kullanıyordun ve şehrin verecek hiçbir şeyi kalmamıştı.';
   } else if (s.stats.food <= 0) {

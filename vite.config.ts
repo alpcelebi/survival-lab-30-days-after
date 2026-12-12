@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { target: 'es2020', chunkSizeWarningLimit: 900 },
+  // The static bilingual content library (4 scenarios, ~200 events) lives in the main chunk by design.
+  build: { target: 'es2020', chunkSizeWarningLimit: 1400 },
   test: { environment: 'node', include: ['tests/unit/**/*.test.ts'] },
 } as any);

@@ -1,6 +1,7 @@
 import { DIFFICULTY, SCORE, STAT_KEYS_SUM } from './scoreRules';
 export { SCORE };
 import type { GameState } from '../models/types';
+import { totalDaysOf } from '../scenarios/scenarios';
 
 /**
  * Transparent score (documented in docs/GAME_DESIGN_DOCUMENT.md):
@@ -9,7 +10,7 @@ import type { GameState } from '../models/types';
 export function scoreBreakdown(s: GameState) {
   const days = s.gameOver ? s.day - 1 : s.day;
   const parts = {
-    days: days * SCORE.perDay,
+    days: Math.round(days * SCORE.perDay * (30 / totalDaysOf(s))),
     stats: STAT_KEYS_SUM(s) * SCORE.perStatPoint,
     helped: s.helped.length * SCORE.perHelped,
     discoveries: s.discovered.length * SCORE.perDiscovery,

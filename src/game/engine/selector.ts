@@ -1,5 +1,6 @@
 import { DIFFICULTY, chapterOf } from '../balance/config';
-import { EVENTS, EVENT_MAP } from '../events';
+import { EVENT_MAP, eventsFor } from '../events';
+import { totalDaysOf } from '../scenarios/scenarios';
 import type { GameEvent, GameState } from '../models/types';
 import { Rng } from '../utils/rng';
 import { checkCondition } from './conditions';
@@ -12,7 +13,8 @@ function isExcluded(s: GameState, e: GameEvent): boolean {
 
 /** Basic eligibility shared by every selection path. */
 export function isEligible(s: GameState, e: GameEvent, ignoreDayRange = false): boolean {
-  const ch = chapterOf(s.day);
+  const ch = chapterOf(s.day, totalDaysOf(s));
+  if ((e.scenario ?? 'city') !== (s.scenario ?? 'city')) return false;
   if (!e.repeatable && s.completedEvents.includes(e.id)) return false;
   if (e.repeatable) {
     const last = s.eventDayLog[e.id];
@@ -44,6 +46,7 @@ export interface Selection { eventId: string; source: 'fixed' | 'scheduled' | 'r
  * Priority: fixed story milestones > due scheduled consequences > weighted random > fallback.
  */
 export function selectEvent(s: GameState, rng: Rng): Selection {
+  const EVENTS = eventsFor(s.scenario);
   const fixed = EVENTS.filter((e) => e.fixedDay === s.day && isEligible(s, e, true));
   if (fixed.length) {
     const pick = rng.pickWeighted(fixed, (e) => e.weight)!;

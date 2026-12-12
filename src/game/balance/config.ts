@@ -108,6 +108,19 @@ export const SHELTERS: Record<ShelterId, ShelterState> = {
   station:   { id: 'station', safety: 50, condition: 60, comfort: 30, protection: 80 },
   rooftop:   { id: 'rooftop', safety: 60, condition: 50, comfort: 35, protection: 30 },
   workshop:  { id: 'workshop', safety: 65, condition: 75, comfort: 50, protection: 75 },
+  // Desert island
+  fuselage:  { id: 'fuselage', safety: 40, condition: 60, comfort: 30, protection: 55 },
+  palmHut:   { id: 'palmHut', safety: 55, condition: 70, comfort: 55, protection: 50 },
+  cave:      { id: 'cave', safety: 70, condition: 85, comfort: 40, protection: 85 },
+  // Blizzard
+  bus:       { id: 'bus', safety: 40, condition: 55, comfort: 25, protection: 45 },
+  snowCave:  { id: 'snowCave', safety: 50, condition: 70, comfort: 35, protection: 70 },
+  lodge:     { id: 'lodge', safety: 60, condition: 65, comfort: 65, protection: 70 },
+  ranger:    { id: 'ranger', safety: 75, condition: 80, comfort: 55, protection: 85 },
+  // Mars
+  habitat:   { id: 'habitat', safety: 50, condition: 45, comfort: 45, protection: 60 },
+  lavaShelter: { id: 'lavaShelter', safety: 70, condition: 75, comfort: 30, protection: 90 },
+  rover:     { id: 'rover', safety: 55, condition: 70, comfort: 35, protection: 55 },
 };
 
 /** Chapter boundaries (inclusive start days). */
@@ -119,8 +132,24 @@ export const CHAPTERS = [
   { n: 5, start: 25, end: 30 },
 ];
 
-export function chapterOf(day: number): number {
+/** Chapter of a day. Campaigns shorter than 30 days are split into five equal chapters. */
+export function chapterOf(day: number, total: number = TOTAL_DAYS): number {
+  if (total !== TOTAL_DAYS) return Math.min(5, Math.max(1, Math.floor(((day - 1) * 5) / total) + 1));
   return CHAPTERS.find((c) => day >= c.start && day <= c.end)?.n ?? 5;
+}
+
+/** Chapter day ranges for a campaign length. */
+export function chaptersOf(total: number = TOTAL_DAYS): { n: number; start: number; end: number }[] {
+  if (total === TOTAL_DAYS) return CHAPTERS;
+  return [1, 2, 3, 4, 5].map((n) => {
+    const days = Array.from({ length: total }, (_, i) => i + 1).filter((d) => chapterOf(d, total) === n);
+    return { n, start: days[0], end: days[days.length - 1] };
+  });
+}
+
+/** True on the first day of a chapter. */
+export function isChapterStart(day: number, total: number = TOTAL_DAYS): boolean {
+  return day === 1 || chapterOf(day, total) !== chapterOf(day - 1, total);
 }
 
 /** Camp actions available once per day after the outcome. */
@@ -141,8 +170,13 @@ export const SCORE = {
   perHelped: 150,
   perDiscovery: 40,    // per discovered location
   perAchievement: 50,  // achievements unlocked this run
-  ending: { evacuation: 1500, community: 1400, lone: 1000, guardian: 1800, lostSignal: 800, newBeginning: 2500 } as Record<string, number>,
+  ending: {
+    evacuation: 1500, community: 1400, lone: 1000, guardian: 1800, lostSignal: 800, newBeginning: 2500,
+    islandRescue: 1800, islandRaft: 2200, islandCastaway: 900,
+    blizzardSafeZone: 2200, blizzardAirlift: 1800, blizzardThaw: 900,
+    marsRescue: 1800, marsAscent: 2400, marsLastLog: 900,
+  } as Record<string, number>,
   gameOver: 0,
 };
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;

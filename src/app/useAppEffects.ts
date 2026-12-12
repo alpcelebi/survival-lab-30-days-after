@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useGame } from '../hooks/useGame';
 import { CRITICAL_THRESHOLD, chapterOf } from '../game/balance/config';
+import { artWeather, totalDaysOf } from '../game/scenarios/scenarios';
 import { EVENT_MAP } from '../game/events';
 import { audio } from '../services/audio/audio';
 import type { MusicTheme, SfxName } from '../services/audio/types';
@@ -53,12 +54,12 @@ export function useAppEffects() {
 
   // Music theme.
   const inGame = screen === 'game' && !!state;
-  const chapter = state ? chapterOf(state.day) : 1;
+  const chapter = state ? chapterOf(state.day, totalDaysOf(state)) : 1;
   const theme: MusicTheme = screen === 'ending' ? 'finale' : inGame ? (chapter >= 5 ? 'finale' : 'explore') : 'menu';
   useEffect(() => { audio.playMusic(theme); }, [theme]);
 
   // Ambience.
-  const weather = inGame ? state!.weather : null;
+  const weather = inGame ? artWeather(state!.scenario, state!.weather) : null;
   const night = inGame && state!.phase === 'night';
   useEffect(() => { audio.setAmbience({ weather, night }); }, [weather, night]);
 

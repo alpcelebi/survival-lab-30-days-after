@@ -9,9 +9,10 @@ import { URBAN } from './urban';
 import { INTERIORS } from './interiors';
 import { INFRA } from './infrastructure';
 import { COMMUNITY } from './community';
+import { SCENARIO_SCENES } from './scenarios';
 
 /** Typed over SceneName: a missing scene id is a compile error. */
-export const SCENES: Record<SceneName, SceneDef> = { ...URBAN, ...INTERIORS, ...INFRA, ...COMMUNITY };
+export const SCENES: Record<SceneName, SceneDef> = { ...URBAN, ...INTERIORS, ...INFRA, ...COMMUNITY, ...SCENARIO_SCENES } as Record<SceneName, SceneDef>;
 const FALLBACK = 'street_residential' as const;
 
 export interface SceneProps { id: string; weather?: WeatherId; night?: boolean; className?: string }

@@ -1,10 +1,11 @@
-import { CAMP, DIFFICULTY, LOW_ENERGY_RISK, SAVE_VERSION, SHELTERS, TOTAL_DAYS, chapterOf } from '../balance/config';
+import { CAMP, DIFFICULTY, LOW_ENERGY_RISK, SAVE_VERSION, SHELTERS, chapterOf } from '../balance/config';
+import { SCENARIOS, scenarioOf, totalDaysOf } from '../scenarios/scenarios';
 import { CHARACTER_IDS } from '../characters/characters';
 import { EVENT_MAP } from '../events';
 import { ITEMS } from '../items/items';
 import { LOCATIONS } from '../world/locations';
 import type {
-  Choice, CharacterRuntime, CharacterId, Difficulty, GameState, ItemId, Loc, ShelterId,
+  Choice, CharacterRuntime, CharacterId, Difficulty, GameState, ItemId, Loc, ScenarioId, ShelterId,
 } from '../models/types';
 import { Rng, makeSeed } from '../utils/rng';
 import { checkCondition, missingItems } from './conditions';
@@ -26,23 +27,25 @@ function markBrink(s: GameState) {
   if (s.stats.health > 0 && s.stats.health <= 15 && !s.flags.includes('__brink')) s.flags.push('__brink');
 }
 
-export function newGame(difficulty: Difficulty, seed: number = makeSeed()): GameState {
+export function newGame(difficulty: Difficulty, seed: number = makeSeed(), scenario: ScenarioId = 'city'): GameState {
   const cfg = DIFFICULTY[difficulty];
+  const sc = SCENARIOS[scenario] ?? SCENARIOS.city;
   const characters = Object.fromEntries(
     CHARACTER_IDS.map((id) => [id, { rel: 0, trust: 20, state: 'unknown', lastSeenDay: null, known: [] } as CharacterRuntime]),
   ) as Record<CharacterId, CharacterRuntime>;
   const s: GameState = {
-    version: SAVE_VERSION, seed, rngState: seed >>> 0, difficulty, day: 1, phase: 'morning',
+    version: SAVE_VERSION, seed, rngState: seed >>> 0, scenario: sc.id, difficulty, day: 1, phase: 'morning',
     currentEventId: null, lastOutcome: null, lastNight: null, campActionDone: false,
-    stats: { ...cfg.start }, inventory: {}, location: 'residential', discovered: ['residential'],
-    visited: ['residential'], weather: 'cloudy', nextWeather: null, shelter: { ...SHELTERS.apartment },
-    characters, helped: [], flags: ['shelter_unlocked_apartment'], completedEvents: [], eventDayLog: {}, pending: [],
+    stats: { ...cfg.start }, inventory: {}, location: sc.startLocation, discovered: [sc.startLocation],
+    visited: [sc.startLocation], weather: sc.startWeather, nextWeather: null, shelter: { ...SHELTERS[sc.startShelter] },
+    characters, helped: [], flags: [...sc.startFlags], completedEvents: [], eventDayLog: {}, pending: [],
     journal: [], learned: [], decisions: [],
     runStats: { choicesMade: 0, itemsUsed: 0, itemsFound: 0, locationsVisited: 1, risksTaken: 0, risksFailed: 0, campActions: 0 },
     ending: null, gameOver: null, score: null, lastCamp: null, runAchievements: [], startedAt: Date.now(),
   };
-  for (const [id, q] of Object.entries(cfg.startItems)) addItem(s, id as ItemId, q as number);
-  journal(s, 'chapter', { en: 'Chapter 1 — The First Days', tr: '1. Bölüm — İlk Günler' });
+  const start = sc.startItems ? sc.startItems[difficulty] : cfg.startItems;
+  for (const [id, q] of Object.entries(start)) addItem(s, id as ItemId, q as number);
+  journal(s, 'chapter', sc.chapterTitles[0]);
   return s;
 }
 
@@ -76,6 +79,7 @@ export function riskOf(s: GameState, c: Choice): number {
   if (s.stats.energy < LOW_ENERGY_RISK.threshold) p += LOW_ENERGY_RISK.bonus;
   if (c.tags?.includes('explore') && (s.inventory.flashlight ?? 0) > 0) p -= 0.06;
   if (c.tags?.includes('explore') && (s.inventory.cityMap ?? 0) > 0) p -= 0.05;
+  if (c.tags?.includes('risky') && (s.inventory.spear ?? 0) > 0) p -= 0.04;
   return Math.min(0.9, Math.max(0.05, p));
 }
 
@@ -113,7 +117,7 @@ export function choose(prev: GameState, choiceId: string): GameState {
   const text = failed && choice.risk ? choice.risk.outcome : choice.outcome;
   // Walking boots soften the energy cost of exploration.
   const eff = clone(effect);
-  if (choice.tags?.includes('explore') && (s.inventory.boots ?? 0) > 0 && (eff.stats?.energy ?? 0) < 0) {
+  if (choice.tags?.includes('explore') && ((s.inventory.boots ?? 0) > 0 || (s.inventory.snowshoes ?? 0) > 0) && (eff.stats?.energy ?? 0) < 0) {
     eff.stats!.energy = Math.round(eff.stats!.energy! * 0.7);
   }
   const r = applyEffect(s, eff, true, emptyResult());
@@ -124,7 +128,7 @@ export function choose(prev: GameState, choiceId: string): GameState {
   s.runStats.choicesMade++;
   journal(s, 'choice', choice.text, ev.id);
   journal(s, 'outcome', text, ev.id);
-  r.discovered.forEach((l) => journal(s, 'discovery', { en: `Discovered: ${LOCATIONS[l].name.en}`, tr: `Keşfedildi: ${LOCATIONS[l].name.tr}` }));
+  r.discovered.forEach((l) => journal(s, 'discovery', { en: `Discovered: ${LOCATIONS[l]?.name.en ?? l}`, tr: `Keşfedildi: ${LOCATIONS[l]?.name.tr ?? l}` }));
   r.learned.forEach((l) => journal(s, 'discovery', l));
   s.lastOutcome = {
     eventId: ev.id, choiceId, failed, text,
@@ -140,11 +144,12 @@ export function continueFromOutcome(prev: GameState): GameState {
   if (prev.phase !== 'outcome') return prev;
   const s = clone(prev);
   if (s.stats.health <= 0) return finishGameOver(s);
-  if (s.day >= TOTAL_DAYS) {
+  if (s.day >= totalDaysOf(s)) {
     s.ending = resolveEnding(s);
     s.phase = 'ended';
     s.score = computeScore(s);
-    journal(s, 'system', { en: 'The thirty days are over.', tr: 'Otuz gün sona erdi.' });
+    const n = totalDaysOf(s);
+    journal(s, 'system', n === 30 ? { en: 'The thirty days are over.', tr: 'Otuz gün sona erdi.' } : { en: `The ${n} days are over.`, tr: `${n} gün sona erdi.` });
     return s;
   }
   s.phase = 'camp';
@@ -165,40 +170,40 @@ export function unlockedShelters(s: GameState): ShelterId[] {
   return (Object.keys(SHELTERS) as ShelterId[]).filter((id) => id !== 'none' && s.flags.includes(`shelter_unlocked_${id}`));
 }
 
-const SCAVENGE_POOL: ItemId[] = ['cannedFood', 'waterBottle', 'energyBar', 'driedFruit', 'bandage', 'batteries', 'purifyTabs', 'waterPack', 'painkillers'];
-
 export function campAction(prev: GameState, a: CampAction): GameState {
   if (prev.phase !== 'camp' || prev.campActionDone) return prev;
   const s = clone(prev);
   const r = emptyResult();
+  const sc = scenarioOf(s);
   let text: Loc;
   if (a.type === 'rest') {
     changeStat(s, 'energy', CAMP.rest.energy * (0.6 + s.shelter.comfort / 100), r);
     changeStat(s, 'morale', CAMP.rest.morale, r);
     if (s.shelter.comfort >= 45) changeStat(s, 'health', CAMP.rest.healthAtComfort, r);
-    text = { en: 'You rest for the remaining hours, listening to the city breathe.', tr: 'Günün kalan saatlerinde dinleniyor, şehrin nefesini dinliyorsun.' };
+    text = sc.camp.rest;
   } else if (a.type === 'repair') {
     if (s.shelter.id === 'none') return prev;
-    const kit = removeItem(s, 'repairKit', 1) > 0;
-    if (kit) r.itemDelta.repairKit = -1;
+    const kitId: ItemId = (s.inventory.repairKit ?? 0) > 0 ? 'repairKit' : 'sealant';
+    const kit = removeItem(s, kitId, 1) > 0;
+    if (kit) r.itemDelta[kitId] = -1;
     const gain = kit ? CAMP.repair.withKit : CAMP.repair.condition + ((s.inventory.multitool ?? 0) > 0 ? 6 : 0);
     s.shelter.condition = Math.min(100, s.shelter.condition + gain);
     s.shelter.protection = Math.min(100, s.shelter.protection + (kit ? 6 : 2));
     changeStat(s, 'energy', CAMP.repair.energy, r);
-    text = { en: 'You patch walls, seal gaps and reinforce the door.', tr: 'Duvarları yamıyor, boşlukları kapatıyor ve kapıyı sağlamlaştırıyorsun.' };
+    text = sc.camp.repair;
   } else if (a.type === 'scavenge') {
     if (s.stats.energy < -CAMP.scavenge.energy) return prev;
     const rng = new Rng(s.rngState);
     changeStat(s, 'energy', CAMP.scavenge.energy, r);
     const fail = rng.chance(CAMP.scavenge.failChance + DIFFICULTY[s.difficulty].riskBonus);
     if (fail) {
-      text = { en: 'You search the nearby floors until dusk and come back with nothing but dust.', tr: 'Hava kararana kadar yakındaki katları arıyorsun ama elinde tozdan başka bir şey yok.' };
+      text = sc.camp.scavengeFail;
     } else {
-      const item = SCAVENGE_POOL[Math.floor(rng.next() * SCAVENGE_POOL.length)];
+      const item = sc.scavenge[Math.floor(rng.next() * sc.scavenge.length)];
       const n = addItem(s, item, 1);
       if (n) { r.itemDelta[item] = 1; s.runStats.itemsFound++; }
       text = n
-        ? { en: `Behind a collapsed shelf you find: ${ITEMS[item].name.en}.`, tr: `Devrilmiş bir rafın arkasında bir şey buluyorsun: ${ITEMS[item].name.tr}.` }
+        ? { en: sc.camp.scavengeFound.en.replace('{item}', ITEMS[item].name.en), tr: sc.camp.scavengeFound.tr.replace('{item}', ITEMS[item].name.tr) }
         : { en: 'You find something useful, but your pack is too full to carry it.', tr: 'İşe yarar bir şey buluyorsun ama çantan taşıyamayacak kadar dolu.' };
     }
     s.rngState = rng.state;
@@ -209,7 +214,7 @@ export function campAction(prev: GameState, a: CampAction): GameState {
     if (!unlockedShelters(s).includes(a.to) || a.to === s.shelter.id) return prev;
     s.shelter = { ...SHELTERS[a.to] };
     changeStat(s, 'energy', -12, r);
-    text = { en: 'You pack what you can carry and move to a new shelter.', tr: 'Taşıyabildiklerini topluyor ve yeni bir sığınağa taşınıyorsun.' };
+    text = sc.camp.relocate;
   }
   s.campActionDone = true;
   s.runStats.campActions++;
@@ -257,7 +262,8 @@ export function endDay(prev: GameState): GameState {
 export function nextDay(prev: GameState): GameState {
   if (prev.phase !== 'night') return prev;
   const s = clone(prev);
-  const before = chapterOf(s.day);
+  const total = totalDaysOf(s);
+  const before = chapterOf(s.day, total);
   s.day += 1;
   s.weather = s.nextWeather ?? s.weather;
   s.nextWeather = null;
@@ -265,16 +271,12 @@ export function nextDay(prev: GameState): GameState {
   s.campActionDone = false;
   s.lastCamp = null;
   s.phase = 'morning';
-  const ch = chapterOf(s.day);
-  if (ch !== before) journal(s, 'chapter', CHAPTER_TITLES[ch - 1]);
+  const ch = chapterOf(s.day, total);
+  if (ch !== before) journal(s, 'chapter', scenarioOf(s).chapterTitles[ch - 1]);
   return s;
 }
 
-export const CHAPTER_TITLES: Loc[] = [
-  { en: 'Chapter 1 — The First Days', tr: '1. Bölüm — İlk Günler' },
-  { en: 'Chapter 2 — The Search for Resources', tr: '2. Bölüm — Kaynak Arayışı' },
-  { en: 'Chapter 3 — Trust and Betrayal', tr: '3. Bölüm — Güven ve İhanet' },
-  { en: 'Chapter 4 — The City Closes In', tr: '4. Bölüm — Şehir Daralıyor' },
-  { en: 'Chapter 5 — The Final Choice', tr: '5. Bölüm — Son Seçim' },
-];
+export const CHAPTER_TITLES: Loc[] = SCENARIOS.city.chapterTitles;
+/** Chapter titles of the state's scenario. */
+export const chapterTitlesOf = (s: { scenario?: ScenarioId }): Loc[] => scenarioOf(s).chapterTitles;
 export { computeScore as computeFinalScore } from './score';

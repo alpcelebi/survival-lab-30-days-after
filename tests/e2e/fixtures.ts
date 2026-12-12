@@ -23,9 +23,10 @@ export async function seed(page: Page, state: GameState | null, settings: Record
   }, [state, settings] as const);
 }
 
-export async function startNewGame(page: Page, difficulty: 'Story' | 'Survivor' | 'Nightmare' = 'Survivor') {
+export async function startNewGame(page: Page, difficulty: 'Story' | 'Survivor' | 'Nightmare' = 'Survivor', scenario: 'city' | 'island' | 'blizzard' | 'mars' = 'city') {
   await page.goto('/');
   await page.getByRole('button', { name: 'New Game' }).click();
+  await page.locator(`[data-scenario="${scenario}"]`).click();
   await page.locator('.diff-card', { hasText: difficulty }).first().click();
   await page.getByRole('button', { name: 'Start Game' }).click();
   await expect(page.getByRole('button', { name: 'Begin the day' })).toBeVisible();

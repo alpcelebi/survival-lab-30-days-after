@@ -12,11 +12,16 @@ earn (or lose) the trust of nine survivors, and discover whether the signal is r
 ![Gameplay](docs/screenshots/1440-en-gameplay.png)
 
 ## Features
-- 30-day campaign in 5 chapters, **84 events (81 unique + 3 fallback), 286 choices**, all written in English and Turkish
+- **4 scenarios** chosen on a scenario screen: *Merrow — 30 Days After* (city, 30 days), *Desert Island* (plane crash, 20 days),
+  *Frozen Cold* (blizzard, 20 days) and *Stranded on Mars* (damaged station, 20 sols). Each has its own world map, events,
+  characters, night threats, weather and 3 endings (see [docs/SCENARIOS.md](docs/SCENARIOS.md))
+- Night attacks and sudden natural disasters in every scenario, plus a recurring **creature nemesis** per world
+  (One-Eye, Old Scar, the Ghost, the Crawler) with a three-step arc that can end in a fight, an escape or an unlikely truce
+- City campaign: 30 days in 5 chapters, **84 events (81 unique + 3 fallback), 286 choices**, all written in English and Turkish
 - Real branching: narrative flags, item/relationship-gated choices, risky choices, **scheduled delayed consequences**
 - 5 survival stats, 3 difficulty levels, 29 items with capacity and equipment effects, 9 characters with relationship & trust
 - 12 map locations, 7 weather states, 6 shelters, day/night cycle with camp actions
-- **6 narrative endings** + contextual game over, 23 achievements, statistics, transparent score
+- **15 narrative endings** (6 city + 3 per new scenario) + contextual game over, 23 achievements, statistics, transparent score
 - Shareable result card (PNG download, Web Share, copy text/link)
 - All art is original procedural SVG (36 scenes, 9 portraits, 29 item icons, 23 badges, 6 endings, map, weather FX);
   all music & sound is original Web Audio synthesis (3 themes, ambience, 11 SFX)

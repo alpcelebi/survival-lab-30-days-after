@@ -5,12 +5,13 @@
 import * as G from '../engine/game';
 import { EVENT_MAP } from '../events';
 import { ITEMS } from '../items/items';
-import type { Choice, Difficulty, EndingId, GameState, ItemId, StatKey } from '../models/types';
+import type { Choice, Difficulty, EndingId, GameState, ItemId, ScenarioId, StatKey } from '../models/types';
 import { Rng } from '../utils/rng';
 
 export type Strategy = 'random' | 'resource' | 'relationship' | 'riskAverse' | 'explore' | 'goal';
 
 export interface SimResult {
+  scenario: ScenarioId;
   seed: number; difficulty: Difficulty; strategy: Strategy; target?: EndingId;
   ending: EndingId | null; died: boolean; day: number; score: number;
   events: string[]; choices: string[]; exhausted: StatKey[]; invalidInventory: boolean;
@@ -25,6 +26,15 @@ const TARGET_FLAGS: Record<EndingId, string[]> = {
   guardian: ['final_guardian', 'novaks_sheltered', 'kai_companion'],
   lone: ['final_alone'],
   newBeginning: ['final_newBeginning', 'truth_found', 'radio_repaired', 'journal_found', 'true_route'],
+  islandRescue: ['final_isl_signal', 'signal_fire', 'radio_fixed', 'ship_seen'],
+  islandRaft: ['final_isl_raft', 'raft_built', 'raft_sail', 'raft_planned'],
+  islandCastaway: ['final_isl_wait'],
+  blizzardSafeZone: ['final_bz_march', 'route_known'],
+  blizzardAirlift: ['final_bz_signal', 'radio_contact', 'radio_fixed'],
+  blizzardThaw: ['final_bz_stay'],
+  marsAscent: ['final_mars_launch', 'mav_found', 'mav_repaired', 'mav_fueled', 'ice_mined'],
+  marsRescue: ['final_mars_ship', 'earth_contact', 'dish_repaired'],
+  marsLastLog: ['final_mars_hold'],
 };
 const AVOID: Partial<Record<EndingId, string[]>> = { lostSignal: ['true_route'], community: ['camp_banned'] };
 
@@ -66,9 +76,9 @@ function scoreChoice(s: GameState, c: Choice, strat: Strategy, rng: Rng, target?
 function autoUseItems(s: GameState): GameState {
   const rules: [StatKey, number, ItemId[]][] = [
     ['health', 45, ['firstAid', 'bandage', 'painkillers']],
-    ['water', 40, ['waterPack', 'waterBottle', 'purifyTabs']],
-    ['food', 40, ['cannedFood', 'driedFruit', 'energyBar']],
-    ['energy', 25, ['energyBar', 'painkillers']],
+    ['water', 40, ['waterPack', 'waterBottle', 'oxygenCanister', 'coconut', 'thermos', 'purifyTabs']],
+    ['food', 40, ['cannedFood', 'ration', 'fish', 'driedFruit', 'coconut', 'energyBar']],
+    ['energy', 25, ['energyBar', 'powerCell', 'thermos', 'painkillers']],
   ];
   for (const [k, th, ids] of rules) {
     let guard = 0;
@@ -92,8 +102,8 @@ function campChoice(s: GameState, strat: Strategy, rng: Rng): G.CampAction {
   return s.stats.energy < 70 ? { type: 'rest' } : { type: 'scavenge' };
 }
 
-export function simulate(seed: number, difficulty: Difficulty, strat: Strategy, target?: EndingId): SimResult {
-  let s = G.newGame(difficulty, seed);
+export function simulate(seed: number, difficulty: Difficulty, strat: Strategy, target?: EndingId, scenario: ScenarioId = 'city'): SimResult {
+  let s = G.newGame(difficulty, seed, scenario);
   const rng = new Rng((seed ^ 0x9e3779b9) >>> 0);
   const events: string[] = []; const choices: string[] = []; const exhausted = new Set<StatKey>();
   let invalidInventory = false;
@@ -116,7 +126,7 @@ export function simulate(seed: number, difficulty: Difficulty, strat: Strategy, 
   }
   for (const [id, q] of Object.entries(s.inventory)) if (!q || q < 0 || q > ITEMS[id as ItemId].stackMax) invalidInventory = true;
   return {
-    seed, difficulty, strategy: strat, target, ending: s.ending, died: !!s.gameOver, day: s.day,
+    scenario, seed, difficulty, strategy: strat, target, ending: s.ending, died: !!s.gameOver, day: s.day,
     score: s.score ?? 0, events, choices, exhausted: [...exhausted], invalidInventory,
   };
 }

@@ -3,13 +3,13 @@ import { CircleHelp, Flag, Map as MapIcon, MapPin, Navigation } from 'lucide-rea
 import { useGame } from '../../hooks/useGame';
 import { useT } from '../../locales/i18n';
 import { Dialog } from '../../components/Dialog';
-import { CityMapArt } from '../../assets/art';
-import { LOCATIONS, LOCATION_IDS } from '../../game/world/locations';
+import { CityMapArt, ScenarioMapArt } from '../../assets/art';
+import { LOCATIONS, locationsFor } from '../../game/world/locations';
 import type { LocationId } from '../../game/models/types';
 import { useReducedMotion } from '../../components/hooks';
 
 /** Locations that matter to the main story once discovered. */
-const STORY: LocationId[] = ['evacZone', 'station', 'radioTower', 'camp'];
+const STORY: LocationId[] = ['evacZone', 'station', 'radioTower', 'camp', 'cliffs', 'researchHut', 'rangerPost', 'highPass', 'reliefCamp', 'commsDish', 'ascentPad'];
 
 export default function MapDialog({ onClose }: { onClose: () => void }) {
   const { state } = useGame();
@@ -17,6 +17,7 @@ export default function MapDialog({ onClose }: { onClose: () => void }) {
   const reduced = useReducedMotion();
   const [sel, setSel] = useState<LocationId | null>(state?.location ?? null);
   if (!state) return null;
+  const LOCATION_IDS = locationsFor(state.scenario);
   const known = (id: LocationId) => state.discovered.includes(id);
   const stateText = (id: LocationId) =>
     !known(id) ? t('map.unknown') : id === state.location ? t('map.current') : state.visited.includes(id) ? t('map.visited') : t('map.notVisited');
@@ -27,7 +28,7 @@ export default function MapDialog({ onClose }: { onClose: () => void }) {
     <Dialog open onClose={onClose} title={t('map.title')} icon={<MapIcon aria-hidden="true" className="dialog__icon" />} size="xl">
       <div className="map">
         <div className="map__canvas">
-          <CityMapArt className="map__art" />
+          {(state.scenario ?? 'city') === 'city' ? <CityMapArt className="map__art" /> : <ScenarioMapArt scenario={state.scenario} className="map__art" />}
           <ul className="map__markers">
             {LOCATION_IDS.map((id) => {
               const loc = LOCATIONS[id];
@@ -53,7 +54,7 @@ export default function MapDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="map__side">
-          <p className="map__count">{t('map.discovered', { n: state.discovered.length, total: LOCATION_IDS.length })}</p>
+          <p className="map__count">{t('map.discovered', { n: state.discovered.filter((d) => LOCATION_IDS.includes(d)).length, total: LOCATION_IDS.length })}</p>
           <ul className="map__legend" aria-hidden="true">
             <li><Navigation className="legend--current" />{t('map.legend.current')}</li>
             <li><MapPin className="legend--known" />{t('map.legend.known')}</li>

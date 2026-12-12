@@ -2,15 +2,15 @@ import { TriangleAlert } from 'lucide-react';
 import { CRITICAL_THRESHOLD, LOW_THRESHOLD } from '../game/balance/config';
 import type { StatKey } from '../game/models/types';
 import { useT } from '../locales/i18n';
-import { STAT_ICON } from './icons';
+import { statIcon } from './icons';
 
 export type StatLevel = 'ok' | 'low' | 'critical';
 export const statLevel = (v: number): StatLevel => (v <= CRITICAL_THRESHOLD ? 'critical' : v <= LOW_THRESHOLD ? 'low' : 'ok');
 
 /** One resource meter: icon, label, animated bar, number; critical/low states use text + icon, not colour only. */
 export function StatMeter({ stat, value }: { stat: StatKey; value: number }) {
-  const { t } = useT();
-  const Icon = STAT_ICON[stat];
+  const { t, scenario } = useT();
+  const Icon = statIcon(stat, scenario);
   const level = statLevel(value);
   const label = t(`stat.${stat}`);
   const stateText = level === 'critical' ? ` (${t('stat.critical')})` : level === 'low' ? ` (${t('stat.low')})` : '';

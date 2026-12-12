@@ -1,3 +1,4 @@
+import { SAVE_VERSION } from '../../src/game/balance/config';
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as G from '../../src/game/engine/game';
 import * as S from '../../src/services/storage/storage';
@@ -31,7 +32,7 @@ describe('save system', () => {
     s.version = 1; delete s.lastCamp; delete s.runAchievements; delete s.eventDayLog;
     const m = S.validateSave(s);
     expect(m).not.toBeNull();
-    expect(m!.version).toBe(2);
+    expect(m!.version).toBe(SAVE_VERSION);
     expect(m!.runAchievements).toEqual([]);
   });
 
